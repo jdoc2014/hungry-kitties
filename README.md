@@ -5,7 +5,7 @@ A touch puzzle game for kids. Slide each block into the cat of the same color. N
 On an iPad, open the game's web page in Safari, tap Share, then Add to Home Screen. Open it once online and it then plays without internet.
 
 - `index.html` is the whole game. `sw.js` keeps it available offline.
-- 100 puzzles: 1 to 50 on a 6 by 6 board, 51 to 100 on a 7 by 7 board. Keep existing puzzles in place when adding more, because saved progress refers to them by number.
+- 100 puzzles on a 6 by 6 board, from 3 slides up to 14. Keep existing puzzles in place when adding more, because saved progress refers to them by number.
 - `tools/gen.cpp` and `tools/pick.py` make new puzzles. `tools/check.cjs` tests the game.
 
 ## Cat sounds

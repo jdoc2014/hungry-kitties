@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Hungry Kitties</title>
-<meta name="claude:search" content="A touch puzzle game for young children. Slide rounded colored blocks around a 6 by 6 or 7 by 7 board and push each one into the cat of the same color, which meows. 100 levels, with bolted-down stones in the way, hints, a pause menu, fireworks for each solved puzzle, no timer, no lives and no ads. Bright cartoon cats on a teal background; a sliding block puzzle like the traffic jam game.">
+<meta name="claude:search" content="A touch puzzle game for young children. Slide rounded colored blocks around a 6 by 6 board and push each one into the cat of the same color, which meows. 100 levels, with bolted-down stones in the way, hints, a pause menu, fireworks for each solved puzzle, no timer, no lives and no ads. Bright cartoon cats on a teal background; a sliding block puzzle like the traffic jam game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hungry Kitties"><meta name="theme-color" content="#86dcdc">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -65,96 +65,98 @@ const LEVELS=[["....11c.##1...g21....2..e.......0000", "gec"],
 [".f.1...0012..0012g###..3c...33.....b", "bgcf"],
 ["2.f...211.b#110..#d.0a4#.3.44..33..g", "dagbf"],
 ["d444b#300.##300f........c.111e222...", "dcbfe"],
+["a..2....d22..002..1.00e.111.3.#f..3#", "fdea"],
+[".####..0.....0..f.b133..21133g22.c..", "gfcb"],
+["22....2.00.d..0.#..#0.11b..3.1..e3.g", "bdeg"],
+["....f3000113.0..1..2e.1.#2..a##g...#", "egfa"],
+[".###.b0d....001....11.c..31.22.3###f", "cdbf"],
+[".11.0.#1.b0.#1.00e22a..#22.33#....f.", "abfe"],
+["..a1...111..#d...#...00eg300...3.22.", "geda"],
+["......######0..11e03332..3.c2.d...2g", "cged"],
+["...f....###3.22.b3.2211.00..11.a..c.", "fabc"],
+["#.c1.....1f.b..22200332g4..33.4.a..#", "gabcf"],
+["..f.3#c0.13##001d##g01.##4422.#..2a.", "dagfc"],
+[".2.....2.a3300444..04.g.b1....#1e..d", "adbge"],
+["#b...#2..c.122.311d..31..0a4.f.044..", "facdb"],
+["....e....00...a10.c3310.3322.d#.b44#", "abedc"],
 ["..222ca.1133#.e1.3#..000#.....#...g.", "ecga"],
+["#..2..#b.2.##022d..0.333..11...a11.e", "dbea"],
+["........2.d...2.3.a00133#001e##f.11#", "edfa"],
+["...1e#0.f1..0..1..00.222..33...b33c.", "fbce"],
+["#####..3b..0d31100.3210c.22......a..", "badc"],
+["...e...c...#..112.....2b#g.02.33302.", "ebgc"],
+["g#.d#...222..33.0f.c1100...1..#..1.#", "gdcf"],
+[".30...e30.#.11.c#.1122......f#.g#...", "gfec"],
+["..a33.000.33....11.e.11#.22..#b...f#", "fabe"],
+["..##.d...00.b2220033..1...g11.a..1..", "gbad"],
+[".g.....03.d.e03.22001112...1.2.#b..#", "degb"],
+["c..b.......g200.##200...23311#.#a11#", "acbg"],
+["##.4g..#d433.#.111c.221...000...f..b", "cgdfb"],
+["0####.0.d.33..133b.f1.44..2.44c.2.e.", "dbefc"],
+["...00.#e1.00..1c..44433b4f223#....d.", "edbfc"],
+["..e4..a..4c#.111.##g.22.#002...0033b", "acegb"],
+[".f..a..1122..0.22be0##.433...433.c..", "fbeca"],
+["..2c.#.4222.a4...d.10g3..1003...f...", "dcgaf"],
+["#.a..0#....0.c.31b.4.311.4.22#d422e#", "eacdb"],
+["...f.#d00...0044a..g221...3311#.e.1.", "agdfe"],
+["f.3b.#4033.g40e....0..22.11.2d#.1.2.", "dbefg"],
 ["###....0.c33e00.41.20441.2g...b...d.", "cgdbe"],
 ["..##3f.g##33.44b...44001c..001..22.a", "gbfca"],
+[".a....330.e.#.0..#21111.222..f...g..", "aefg"],
+[".d111...133e....0..22.0.g.200c######", "decg"],
+[".g..e..333..#.022..00.2#.11.2.a11.d.", "edga"],
+["...d#.#.0.11f.03....03...222e#.#c2..", "fedc"],
+["f...##.2..c..2211..2.11..3330ea3.000", "ceaf"],
+[".b00.e.3333.....1..g.11##.22d##22...", "dbge"],
+["..f.....00a1.20011c223.....3.d.###.#", "dfac"],
+["#333d#..3.....100a.b10...210e..22...", "bdea"],
+["b111..#.1.e#...333.0003.f..2.....2a.", "eafb"],
+["#.d..3.20003.20.33...1..e.11g...f...", "gdfe"],
+["#...3.#4a.3..4...fc.00002.e..#211.d#", "acfed"],
+[".4..1e443.1.f2301..2.00..2.c..d.##.g", "fcegd"],
+["c.01...001.a.f222..443..#..3.#.d.3.e", "afedc"],
+["d0.c..#03.2##0322#.132.e.1f44.b.##44", "bcfed"],
+["..d0.#f1.02#11.02##1.3a.#443..#.c..g", "acgfd"],
+["33.00.f..a.#11.4441.22.ec..2....g2.#", "feagc"],
+["...c.....1..d441.f44000..b333.#.22a#", "badcf"],
+["..a...400.f244.222c1.33.#1..33#e...g", "caefg"],
+[".011.ea0....#33.c#.33.4.g2244......f", "fgcea"],
+[".11..gb1422.#.4.d..330.#33.00c..f...", "bdfgc"],
 ["c.#..f..#a4...#3441133.4e2.000.22.0g", "efagc"],
 ["55344e.a34.2##..22f..g2.00011..b..d.", "gedbaf"],
+["..d3...4.33ae4000.#..22##c.22#..11f.", "acdef"],
+[".c...g11.d.0.1...044223.a.2b3..##33.", "cbadg"],
+["...d..g113.a.1133344..20.4#.20f..c..", "dfacg"],
+[".d.1.a#.11..#.1.2.#.b.2.00332fg.344.", "bfdga"],
+[".##e3..b.33a221.3.2.144.00.g4..f.##.", "bgafe"],
+["440.2..00.2g...c2.e11.2#.1133..d..b.", "dgbec"],
+["....a.g3244#3320.#3550....f..1c..##1", "gcafgg"],
+["550....20a44#200.b.e33.#.11.c.......", "ebcaee"],
+["#..13##.g13#0021.c002.55.a4.55..4..b", "gabcbg"],
+["..b22....22gf.311.00331.5..a145##..4", "agfbgb"],
+["....f5.e..55330000..44...1122#.g#2a#", "fegafe"],
+["..0.d#.g00.#...044..53112.531.2f53b.", "fgbdbg"],
+["g43###143b..1...0011225..a225e###d..", "aebgdd"],
+["33##...3.d55c14220.14.00.1.b0..g##..", "dbgcgb"],
 [".c...f224...a.4g0..33.0b..##15e.##15", "ecgfba"],
 ["..b..a..3333.g111#442.0#.22f0#c....#", "cfbga"],
+["..333dg1.44..144e.2000..2.b0.#....a.", "edabg"],
+[".33.11.g3.4a..0.4##.0.f..0022..e.22d", "gfaed"],
+["..33.d.b33..#10.c.#10044#a22.4#.#.e.", "becad"],
+[".###..b0.a...02..e33211.442.c..g###.", "gbcae"],
+["#4...f.4e1.3.421.3b.21...000.a.g0..#", "egabf"],
+["22..c4f23..4.2331...311.e..500.#.5#b", "cfbebb"],
+["#333.#a.0.e..00544.0554g.2211.22.d1.", "agedad"],
+["##f.##440.33d.0a..2200.e..11..#g55b#", "gbafed"],
+["4...g.4f1155..113322.b3..22.00#d..0#", "bgfdgf"],
 ["#a333##.20.#f.20.e.1.c...15544b15.d.", "bdceaf"],
+["#.a#.d#2.#44.2011...0.1ge.#33#..#c.#", "cedga"],
+["#.c5.##155b#.122...440.a.4003..4e033", "cebaae"],
+[".1d.3.11133.0003.c..2b.5g.2255.4425#", "dbgcdb"],
 [".c11e..3....g3440..3300d.25b..a25###", "gbdeca"],
-[".f22.#.22..e033b.50314.5a1144c#1d...", "cbaefd"],
-["#.6f..#a6011#4001db4022.....e.3355..", "dbaeffe"],
-[".0c..d.0.66..222a.b32111#3551##444g#", "abcgdgb"],
-[".d222...2..ea.1.446.1###65133gf5003.", "gfedagg"],
-["#c2.f.#22.6.d..a63.11553000.5544#b..", "acbdfbc"],
-["..4f5.#e445#.6.41a26d11.20....#033b#", "afdebdf"],
-["3d..f233...2.0006.44b56644.516.a##1g", "dbafggf"],
-["266...2.f.11a44.d15000..55.0.3.e##b3", "afdebfd"],
-[".c333#660..1a50.b1550..4.d0224#..2f.", "badfccb"],
-[".a.2#.11.2#.b66..f4.0335400d.5g.0..c", "afcbdgd"],
-["c.554..1114e#.00.##d.06#22.36bg2.33.", "dgebcgc"],
-["d2244e11..4.33.g.5b..#55006#.c.06#..", "dgcebgb"],
-[".f222e.3555.a35.g##31100...d..4466..", "feadgfa"],
-["..a....52..gf5244461113360d13b60##3.", "gfdabbb"],
-["#.b2.a66.2...c.2115533.4.500f4g.00.#", "gfacbag"],
-[".f233e..233.5.1g4.5d1.4466.000a####.", "geafdeg"],
-["e..d5.33055.0005.b.2114.f2##44..66a.", "deabfff"],
-["#a3.b.#333.4c..d4411.00066255#e22g5#", "gedbcaa"],
-["###d1.b.#.1f.00.336655442.g#4c2..###", "fbcgdfb"],
-[".b255a#.2..4...1.4d.111..0003#.e.33g", "bgadee"],
-["f.66e...266#112g.4c22504#..504333.0d", "cfdgecf"],
-["#.5.a..b52.4.33224666.2.e100.c11.g.#", "bcaegcb"],
-["e.1b442.1.0.255.0c553306.a3.06#...f#", "bcafefe"],
-[".0.a3..00.3de155..416#22466#g...b#..", "gadebga"],
-["....f0g.31.0..3120..d122a5544e#5544#", "geafdf"],
-["g.6a##0061.4006144..2.d.c.2333.55e..", "acdgege"],
-["a5.44c.5544.322.00322f.011.66..d##.g", "cfagdda"],
-["a11222...5e#.005...0f33b#046...c46g.", "efagbcc"],
-[".55e##6.11.d6c.133444233.402g..f00..", "gdfcedf"],
-[".5g.2ce5..22.33662.44f0.b44100#.11a#", "bcgfeab"],
-[".g...e.11f550.11220..66..#b43cd#.43.", "ecfdgbc"],
-["...e..a225.447f.53347.55064b...06..#.116d##.1c6.#", "fdcbaefd"],
-["###6c...d.666f..000.3144552311.g52ba1..577..e.###", "beagcfdf"],
-["##.1b.6#f.1166#...1.a000.4430522e.3g5.22....c77.d", "egcfadbb"],
-["c77.2e..11.2..6.1g.3a6.1.33.00003..4b.55.d4#55f#.", "gedfcbae"],
-["66..3##...33d..g1.35..11445f.71....b72200.##e.0.c", "gfdecbgd"],
-[".5540.b##g40##222.0...#...#c.d1.3.6..1e3.6f.1....", "dgecfbd"],
-["..g6.d.#446.00#c2.00f3.22e..3177..#b18555#..8.a..", "aegcdbfbg"],
-["555...c.b5222.##.e....11333..11.44a.66.g4.d6...00", "agdbcea"],
-["....b55c.33...61f302.614302g..4.022d.4.0e.#.a77.#", "fedbgcag"],
-["##.a..d.200.3.g204433.204f.31155..615577.6.b..c##", "gabfcdgg"],
-[".#...e477f..44.0000.4b...3.1.22.3.166c55g1d..5.#.", "gdfecbge"],
-[".0.a...00011.6c7711.633322f6..32.55g4.#..b44.#d..", "fgcbaddg"],
-["...e44fa770..#77200c##g220.##.2..3.#11113.55.b66d", "gcebdfae"],
-[".f...2c5511122a51772..5447.e000.3#.g..d3#...66.#.", "dagcfefe"],
-[".b....g555.e4.#00114#77.114.22f..6d.33366.a.3..c.", "ecgdfabg"],
-["..c.1.dg2.511..2.51..22.33.a77f336677#0004.b#...4", "dfbgcadd"],
-[".6.5g..e66522...b33117700.88.c00.8d#44.f.##.a#..#", "gbadecfac"],
-["e..c6...4.56.f#4a55.7#4.1117b.0...3.000.23.d..222", "aefbcdde"],
-["####.e.c.0b2.3600.2.360..f54..a.554g1......1177d.", "afegcbdc"],
-["#######..c.1..d.011g.440...2.e003.2..55333..f..b.", "gebfcd"],
-["3.....d3444e2.3.41125g611.25.6....c.6f000..6#.#..", "ecdfgee"],
-["44.....d4...##54666625..11325.a1.32e..1.3b..00g..", "egadbaa"],
-[".22c.##.223333f666.b.45550..4..d00.4.1110e##.....", "cbfdeed"],
-["#..5.b.e.#5441..c5441..02331..02.31.00.#a.......#", "acbeeb"],
-["..63#55.d63355.4222...4.2.a7f0011.700.11.c.g#.e..", "efcdgaad"],
-["44..f.#41556.#a1.66g#.1.622.#c.22.0#.33330#...d..", "gfdacda"],
-["..b......223#...2233.000.44e666f.44..1.5g.c1115..", "fegcbeg"],
-["55a.#6#.55.g6#e244.6f124..3.10.333.#0c777b#0#.d7.", "efgcadba"],
-["###3###.g23e..0023..b0.2341.055441...f461.d77.61c", "ebcfgdde"],
-["5.g..b.51110.3e...003..a.20f#..422#d.442..666...c", "cbgafde"],
-["a..#..#7..2..f75b2.107522.10666..10e33.d.4#3g#..4", "dbefagbe"],
-["#..e..#g.555.c.07711.200333.22d..3.f4444..#66.b.#", "fbcgedcc"],
-["1d88g..1..666#11.f.22..55722b4407.a3.400..3.e..c.", "abefgdceb"],
-[".e.#...3..f...333..c4.0002.4.06625411b555.a..#..g", "egbcafa"],
-[".1772..c11722e..1g.3..4..33.b44600d..a600.###555.", "cdgbeaea"],
-["g1..d..#130077113.00b55444..55a.2...6.22e#c6.2...", "ecbagddg"],
-["3g....e33.a022777.02.c5.44.d.51.666#.11b.##.f1..#", "fabcedge"],
-["774.d3..e44.33.2400..6220..f6..0...55g.111c.#.#1a", "cegadffd"],
-["a.....#..34g..00346660.34556f1.42.e.1.22..#1c....", "cgfeaca"],
-[".3.g22.f3.0...55500.c.5.01...b6114#7.61.4e7.d..4.", "bfdcgecg"],
-["##2g33b#.22335#c.2555.00666.00.14e#..114.#..d.4##", "gecdbgd"],
-["...d1..b6661...30114c.300.4.#f...4##55222##552e.#", "bedcfef"],
-[".#1f.#2b#11.#26.10.a26..00..6444...e..d.33.55.33c", "dbcefaf"],
-["5a.#b..5344.66533446e..3226..0.22c..0.g17.f00#177", "acfbegag"],
-["g...111.22.166.22555e...a.5#b00..c#.344..#3334f..", "fbcaegg"],
-[".c..g22.44..22b5555..##.33...e03311.00....f0.66.a", "gefcbac"],
-[".a.50.g...500.##5540..b6.4c3.6614.322.14##f77.e..", "aecfbgcb"],
-[".#g50#.d.5507.335447e3.c..7.3...b.6.a22116...22.f", "gafcdebc"],
-["d.#.00...b500g11157776..53336.22a..f.2..4e..c.#4.", "acbegfdf"],
-["a.3.e.6443366614322..1.d25.b1.775..f..00g..#c0088", "eagbdfced"]];
+[".f22.#.22..e033b.50314.5a1144c#1d...", "cbaefd"]];
+// where each of the original 20 puzzles is now, so saves from version 4 keep their solved marks
+const MOVED=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 24, 45, 46, 67, 68, 83, 84, 94, 98, 99];
 let N=6,SIDE=600; // squares per side; set by parse() from the level, 6 or 7
 const $=i=>document.getElementById(i),KEY='cat-color-puzzle';
 // letter: [name, main, shade, light]
@@ -183,7 +185,7 @@ const advise=(L,pos,cap=20000)=>{for(let i=0;i<pos.length;i++)if(pos[i]>=0){cons
  const seen=new Set([pos.join()]),q=[{s:pos,f:null}];for(let h=0;h<q.length;h++){const{s,f}=q[h];for(let i=0;i<s.length;i++)if(s[i]>=0){for(const p of flood(L,i,s[i],grid(L,s,i)).q){if(p===s[i])continue;const n=s.slice();n[i]=p;const k=n.join();if(seen.has(k))continue;seen.add(k);const m=f||{i,to:p};for(let j=0;j<n.length;j++)if(j!==i&&n[j]>=0&&canMatch(L,n,j)!==undefined)return m;if(seen.size>cap)return null;q.push({s:n,f:m})}}}return null};
 
 // ---- sound: one bright cartoon meow, made in code ----
-let ac,out,S={v:4,lv:0,pos:null,done:[],mute:false};
+let ac,out,S={v:5,lv:0,pos:null,done:[],mute:false};
 const wake=()=>{try{if(!ac){if(navigator.audioSession)navigator.audioSession.type='playback';ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=2.4;out.connect(ac.destination);loadCats()}if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}};
 // each color has its own voice: pitch start/peak/end, length, wobble speed/depth, mouth brightness, loudness, repeats
 const VOICE={a:{f:[620,1080,780],d:.52,w:[9,22],m:1,g:1},b:{f:[950,1500,1250],d:.32,w:[11,25],m:1.35,g:0.95},c:{f:[520,680,1150],d:.5,w:[7,12],m:.9,g:0.62},d:{f:[800,1220,980],d:.22,w:[10,15],m:1.15,g:0.85,n:2},e:{f:[720,1000,860],d:.6,w:[27,95],m:1.05,g:0.62},f:{f:[600,960,500],d:.85,w:[6,28],m:.95,g:0.7},g:{f:[560,1300,640],d:.6,w:[15,50],m:1.2,g:0.85}};
@@ -238,7 +240,7 @@ const stones=W=>{const at=new Set(W),X=p=>p%N*100,Y=p=>(p/N|0)*100,rt=p=>p%N<N-1
  return `<g fill="#3b2a4d" opacity=".3">${a}</g><g fill="#2f3542">${b}</g><g fill="#5c6577">${c}</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">${d}</g>`};
 const place=i=>{const e=$('b'+i);if(e){const v=view[i],b=L.bl[i],cx=b.w*50,cy=b.h*50;e.setAttribute('transform',`translate(${(v.x+(v.nx||0)+cx).toFixed(2)} ${(v.y+(v.ny||0)+cy).toFixed(2)}) scale(${(1+(v.sx||0)).toFixed(4)} ${(1+(v.sy||0)).toFixed(4)}) translate(${-cx} ${-cy})`)}};
 const joy=(k)=>{const e=$('cat-'+k);e.classList.add('joy');e.firstElementChild.classList.remove('hop');void e.getBoundingClientRect();e.firstElementChild.classList.add('hop')};
-const load=(i,pos)=>{clearTimeout(timer);S.lv=i;L=parse(i);S.pos=pos&&pos.length===L.pos.length?pos:L.pos.slice();won=false;shows++;drags.clear();$('win').hidden=true;bd.setAttribute('viewBox',`-36 -36 ${SIDE+72} ${SIDE+72}`);$('pick').textContent=i+1;bd.classList.remove('dance');
+const load=(i,pos)=>{clearTimeout(timer);S.lv=i;L=parse(i);S.pos=pos&&pos.length===L.pos.length&&pos.every((p,j)=>p<0||((p/N|0)+L.bl[j].h<=N&&p%N+L.bl[j].w<=N&&fits(L.bl[j],p,grid(L,pos,j))))?pos:L.pos.slice();won=false;shows++;drags.clear();$('win').hidden=true;bd.setAttribute('viewBox',`-36 -36 ${SIDE+72} ${SIDE+72}`);$('pick').textContent=i+1;bd.classList.remove('dance');
  let s=`<rect x="-34" y="-22" width="${SIDE+68}" height="${SIDE+66}" rx="62" fill="#4a2f6b" opacity=".2"/><rect x="-34" y="-34" width="${SIDE+68}" height="${SIDE+68}" rx="62" fill="#8a63c9"/><rect x="-34" y="-34" width="${SIDE+68}" height="${SIDE+56}" rx="62" fill="#a47fe0"/><rect x="-4" y="-4" width="${SIDE+8}" height="${SIDE+8}" rx="32" fill="#fff3e2"/>`;
  for(let p=0;p<N*N;p++)s+=`<rect x="${p%N*100+5}" y="${(p/N|0)*100+5}" width="90" height="90" rx="22" fill="#f7e3cb"/>`;
  s+=stones(L.walls);
@@ -289,7 +291,8 @@ $('again').onclick=()=>load(S.lv);$('next').onclick=()=>load((S.lv+1)%LEVELS.len
 $('hint').onclick=()=>{wake();if(won||drags.size||view.some(v=>v.hit||v.q.length))return;untip();const h=advise(L,S.pos);if(!h){const e=$('again');e.animate?.([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400,iterations:2});return}const lv=S.lv,was=S.pos.join();$('b'+h.i).classList.add('tip');setTimeout(()=>{if(S.lv!==lv||S.pos.join()!==was||drags.size)return;untip();walk(h.i,route(flood(L,h.i,S.pos[h.i],grid(L,S.pos,h.i)).from,h.to))},1100)};
 const mute=()=>{$('snd').setAttribute('aria-pressed',!S.mute);document.querySelector('.wav').style.display=S.mute?'none':'';document.querySelector('.off').style.display=S.mute?'':'none'};
 $('snd').onclick=()=>{S.mute=!S.mute;mute();save();if(!S.mute)meow()};
-const start=d=>{let s=d&&d.pos?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&s.v!==4)S.mute=!!s.mute;else if(s&&LEVELS[s.lv])S={v:4,lv:s.lv,pos:s.pos,done:Array.isArray(s.done)?s.done:[],mute:!!s.mute};mute();$('pal1').innerHTML=pal('tux');$('pal2').innerHTML=pal('sia');load(S.lv,S.pos)};
+const start=d=>{let s=d&&d.pos?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&s.v===4){const was=Array.isArray(s.done)?s.done:[],d=was.filter(i=>i<20).map(i=>MOVED[i]),up=LEVELS.findIndex((_,i)=>!d.includes(i)),stay=s.lv<10;s={v:5,lv:stay?s.lv:up,pos:stay?s.pos:null,done:d,mute:s.mute}}
+ if(s&&s.v!==5)S.mute=!!s.mute;else if(s&&LEVELS[s.lv])S={v:5,lv:s.lv,pos:s.pos,done:Array.isArray(s.done)?s.done:[],mute:!!s.mute};mute();$('pal1').innerHTML=pal('tux');$('pal2').innerHTML=pal('sia');load(S.lv,S.pos)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 window.catGame={LEVELS,MEOW,purr,size:()=>N,parse,advise,inCat,flood,grid,meowTo,fwBus,whistleTo,boomTo,state:()=>S};
 if(location.protocol.startsWith('http')&&'serviceWorker'in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
