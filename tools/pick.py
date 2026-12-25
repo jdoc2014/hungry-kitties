@@ -1,12 +1,24 @@
-# pick.py out.json pool...  : (blocks, blocks to park first, stones) wanted for each level
-import sys,json
-WANT=[(3,0,2),(3,1,2),(3,1,3),(4,1,3),(4,1,4),(4,2,3),(4,2,4),(4,3,3),(5,2,3),(5,3,3),(4,4,4),(5,4,3),(5,4,4),(5,5,3),(6,4,2),(6,5,3),(5,6,4),(6,6,3),(6,7,3),(6,8,3)]
-P=[]
-for f in sys.argv[2:]:
-    for l in open(f):
-        n,p,w,ln,W,g,c=l.split()
-        if len(set(c))==len(c): P.append((int(n),int(p),int(w),int(ln),int(W),g,c))
-out=[]
-for n,p,w in WANT:
-    b=min((x for x in P if x not in out),key=lambda x:9*abs(x[0]-n)+9*abs(x[1]-p)+2*abs(x[4]-w)-x[3]/6-x[2]);out.append(b);print(b)
-json.dump([[x[5],x[6]] for x in out],open(sys.argv[1],'w'))
+# pick.py index.html pool6... -- pool7...   keeps puzzles 1-20 exactly as they are (saved progress refers to them),
+# then writes 21-50 (6x6) and 51-100 (7x7), ordered by the number of slides needed.
+import sys,json,re,random
+random.seed(3)
+page,rest=sys.argv[1],sys.argv[2:];k=rest.index('--')
+def pool(fs):
+    P={}
+    for f in fs:
+        for l in open(f):
+            q=l.split()
+            if len(q)==7: P[q[5]]=(int(q[0])+int(q[1]),int(q[2]),int(q[3]),int(q[4]),q[5],q[6])
+    return list(P.values())
+def take(P,want):
+    out=[]
+    for w in want:
+        # nearest slide count, then more order-dependence and longer paths, with a few stones
+        b=min((x for x in P if x not in out),key=lambda x:(abs(x[0]-w)*10-x[1]-x[2]/12+(4 if x[3]<2 else 0)));out.append(b)
+    return sorted(out,key=lambda x:(x[0],x[2]))
+s=open(page).read();i=s.index('const LEVELS=')+13;j=s.index(';\n',i);old=json.loads(s[i:j])[:20]
+a=take(pool(rest[:k]),[14+4*(t/29)**1.1 for t in range(30)])
+b=take(pool(rest[k+1:]),[18+6*(t/49)**1.3 for t in range(50)])
+print([x[0] for x in a],[x[0] for x in b])
+s=s[:i]+json.dumps(old+[[x[4],x[5]] for x in a+b]).replace('], [','],\n[')+s[j:]
+open(page,'w').write(s)
