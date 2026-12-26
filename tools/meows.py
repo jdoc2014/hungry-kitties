@@ -2,7 +2,7 @@
 # usage: meows.py folder-with-wavs out-folder      speed above 1 makes a smaller, higher cat
 import subprocess as sp,sys,re,os
 V={'a':('4-120160-A',0,.92,1.4),'b':('5-177614-A',.33,.5,1.4),'c':('2-110011-A',0,1.12,1.08),'d':('5-214759-A',0,.84,1.22),
-   'e':('2-110010-A',0,.6,1.33),'f':('5-214759-B',2.40,.84,1.0),'g':('5-214759-B',.10,.76,1.3)}
+   'e':('2-110010-A',0,.6,1.33),'f':('5-214759-B',2.40,.84,1.0),'g':('5-214759-B',.10,.76,1.3),'h':('4-133047-C',0,.72,1.55)}
 src,out=sys.argv[1:3];os.makedirs(out,exist_ok=True)
 def ff(*a): return sp.run(['ffmpeg','-nostdin','-y','-hide_banner',*a],stderr=sp.PIPE,text=True,check=True).stderr
 for k,(f,at,d,r) in V.items():
