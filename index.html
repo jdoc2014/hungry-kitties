@@ -16,16 +16,17 @@ body{background:var(--bg);color:var(--ink);font:700 18px/1.2 Fredoka,ui-rounded,
 #app{height:100%;display:grid;gap:12px;padding:12px;place-items:center;grid-template:minmax(0,1fr)/minmax(84px,1fr) auto minmax(84px,1fr)}
 #board{display:block;touch-action:none;width:min(100vw - 216px,100vh - 24px);width:min(100vw - 216px,100dvh - 24px);aspect-ratio:1;overflow:visible}
 aside{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+#vol{--v:1;width:76px;border-radius:26px;background:#fff;box-shadow:0 6px 0 var(--edge);display:flex;flex-direction:column;align-items:center;padding-top:14px}#snd{width:76px;height:58px;background:none;padding:0;display:grid;place-items:center}#bar{position:relative;width:60px;height:128px;touch-action:none;cursor:pointer;border-radius:20px}#bar::before,#bar i{content:'';position:absolute;left:22px;bottom:0;width:16px;height:100%;border-radius:8px;background:#e6dff2}#bar i{background:#a47fe0;height:calc(17px + var(--v)*(100% - 34px))}#bar b{position:absolute;left:11px;bottom:calc(var(--v)*(100% - 38px));width:38px;height:38px;border-radius:50%;background:#8a63c9;border:5px solid #fff;box-shadow:0 2px 7px #4a2f6b66}#vol.quiet #bar i{background:#c9c3d4}#vol.quiet #bar b{background:#a9a2b8}
 aside .pal{margin-top:auto;overflow:visible;width:min(100%,190px)}
 button{font:inherit;color:var(--ink);border:0;cursor:pointer;touch-action:manipulation}
 .key{width:76px;height:72px;border-radius:26px;background:#fff;box-shadow:0 6px 0 var(--edge);display:grid;place-items:center;padding:0}
 .key:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
-.key svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.key svg,#snd svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 #pick{font-size:34px}
 .key.lit{background:#ffd93b;box-shadow:0 6px 0 #d19a08,0 0 0 7px #fff,0 0 34px 16px #fff6a8;animation:lit .5s 2 ease-in-out}.key.lit svg path{fill:#fff6b8}#hint{position:relative;overflow:hidden}#hint svg{position:relative}#hint.rest{color:#8d86a0}#hint.rest:active{transform:none;box-shadow:0 6px 0 var(--edge)}#hint.rest::before{content:'';position:absolute;inset:0;background:#c3ced2;transform-origin:top;animation:refill 10s linear forwards}@keyframes refill{to{transform:scaleY(0)}}
 @keyframes lit{50%{transform:translateY(-9px) scale(1.06)}}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
-@media(orientation:portrait){#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}aside{height:auto;flex-direction:row;justify-content:center}aside .pal{margin:0;width:clamp(76px,16vw,150px)}#board{width:min(100vw - 24px,100vh - 380px);width:min(100vw - 24px,100dvh - 380px)}}
+@media(orientation:portrait){#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}aside{height:auto;flex-direction:row;justify-content:center}aside .pal{margin:0;width:clamp(76px,16vw,150px)}#vol{flex-direction:row-reverse;width:auto;height:72px;padding:0 16px 0 0}#snd{width:62px;height:72px}#bar{width:clamp(96px,20vw,170px);height:60px}#bar::before,#bar i{left:0;bottom:22px;height:16px;width:100%}#bar i{width:calc(17px + var(--v)*(100% - 34px))}#bar b{bottom:11px;left:calc(var(--v)*(100% - 38px))}#board{width:min(100vw - 24px,100vh - 380px);width:min(100vw - 24px,100dvh - 380px)}}
 .b{cursor:grab}.b.on{cursor:grabbing}.b.on .lift{transform:translateY(-7px)}.lift{transition:transform .12s}
 .b.gone{pointer-events:none}.b.gone>path{opacity:0}.b.gone .shell{opacity:.45;transition:opacity .2s}.b.empty .shell{opacity:0;transition:opacity .25s}.fruit{transition:transform .09s ease-in}.fruit.bit{transform:scale(0)}.roam{transition:transform .14s ease-in-out}
 .b.tip .lift{animation:tip .7s infinite alternate ease-in-out}.ring{animation:ring .7s infinite alternate ease-in-out}@keyframes ring{from{opacity:.5}}@keyframes tip{to{transform:translateY(-12px)}}
@@ -53,7 +54,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <div id="app">
 <aside><button class="key" id="pick" aria-label="Choose a level">1</button><button class="key" id="stop" aria-label="Pause"><svg viewBox="0 0 40 40"><path d="M14 9v22M26 9v22" stroke-width="7"/></svg></button><button class="key" id="again" aria-label="Start this level over"><svg viewBox="0 0 40 40"><path d="M9 12A14 14 0 1 1 6 22M9 4v9h9"/></svg></button><svg class="pal" id="pal1" viewBox="-105 -100 215 205" aria-hidden="true"></svg></aside>
 <svg id="board" viewBox="-36 -36 672 672" role="application" aria-label="Puzzle board. Slide each block into the cat of the same color."></svg>
-<aside><button class="key" id="hint" aria-label="Show a hint"><svg viewBox="0 0 40 40"><path d="M15 30h10M16 35h8M14 25C6 18 9 5 20 5s14 13 6 20z"/></svg></button><button class="key" id="snd" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 40 40"><path d="M5 15v10h7l9 8V7l-9 8z"/><path class="wav" d="M27 14q5 6 0 12M32 9q9 11 0 22"/><path class="off" d="M27 15l9 10M36 15l-9 10"/></svg></button><svg class="pal" id="pal2" viewBox="-105 -100 215 205" aria-hidden="true"></svg></aside>
+<aside><button class="key" id="hint" aria-label="Show a hint"><svg viewBox="0 0 40 40"><path d="M15 30h10M16 35h8M14 25C6 18 9 5 20 5s14 13 6 20z"/></svg></button><div id="vol"><div id="bar" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div><button id="snd" aria-label="Sound on or off" aria-pressed="true"><svg viewBox="0 0 40 40"><path d="M5 15v10h7l9 8V7l-9 8z"/><path class="wav" d="M27 14q5 6 0 12M32 9q9 11 0 22"/><path class="off" d="M27 15l9 10M36 15l-9 10"/></svg></button></div><svg class="pal" id="pal2" viewBox="-105 -100 215 205" aria-hidden="true"></svg></aside>
 </div>
 <div class="over" id="win" role="dialog" aria-labelledby="cheer" hidden><canvas id="sky" aria-hidden="true"></canvas><div id="sign"><div id="crew" class="joy" aria-hidden="true"></div><div class="plate"><h2 id="cheer">You did it!</h2><p id="which"></p></div><button id="next" class="wait">Next</button></div></div>
 <div class="over" id="pause" role="dialog" aria-labelledby="ph" hidden><div class="card"><h1 id="ph">Paused</h1><div class="acts"><button id="go" class="main">Keep playing</button><button id="redo">Start this puzzle over</button><button id="choose">Play another puzzle</button><button id="first">Go back to puzzle 1</button></div></div></div>
@@ -311,12 +312,14 @@ const advise=(L,pos,cap=20000)=>{for(let i=0;i<pos.length;i++)if(pos[i]>=0){cons
  const seen=new Set([pos.join()]),q=[{s:pos,f:null}];for(let h=0;h<q.length;h++){const{s,f}=q[h];for(let i=0;i<s.length;i++)if(s[i]>=0){for(const p of flood(L,i,s[i],grid(L,s,i)).q){if(p===s[i])continue;const n=s.slice();n[i]=p;const k=n.join();if(seen.has(k))continue;seen.add(k);const m=f||{i,to:p};for(let j=0;j<n.length;j++)if(j!==i&&n[j]>=0&&canMatch(L,n,j)!==undefined)return m;if(seen.size>cap)return null;q.push({s:n,f:m})}}}return null};
 
 // ---- sound: one bright cartoon meow, made in code ----
-let S={v:6,lv:0,pos:null,done:[],mute:false};
+let S={v:6,lv:0,pos:null,done:[],mute:false,vol:1};
 // Every effect is one ready-made clip in BANK, so a sound costs one small player however busy the screen is.
 // iPads cut a page's audio off when the app is left, the screen locks or a call comes in, sometimes while still
 // reporting it as running, so each touch checks that the clock is really moving and starts a new audio context if not.
 const BANK={},RATE=44100;let ac,master,mark=null,stale=false,asked=0;
-const build=()=>{const old=ac;ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.95;master.connect(ac.destination);mark=null;stale=false;asked=0;try{old?.close?.()?.catch?.(()=>{})}catch(e){}};
+// the slider's position to loudness; the curve makes each part of the slide sound like an even step
+const loud=()=>.95*Math.pow(S.vol,1.7);
+const build=()=>{const old=ac;ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=loud();master.connect(ac.destination);mark=null;stale=false;asked=0;try{old?.close?.()?.catch?.(()=>{})}catch(e){}};
 const wake=()=>{try{const t=performance.now();if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';
  const frozen=ac&&ac.state==='running'&&mark&&t-mark.t>400&&ac.currentTime===mark.c,refused=ac&&ac.state!=='running'&&asked&&t-asked>700;if(!ac||ac.state==='closed'||stale||frozen||refused)build();
  if(ac.state!=='running'){asked=asked||t;ac.resume()?.catch?.(()=>{})}else asked=0;if(!mark||t-mark.t>400)mark={t,c:ac.currentTime}}catch(e){}};
@@ -343,7 +346,7 @@ const boomTo=(ac,bus,buf,t)=>{const n=ac.createBufferSource(),f=ac.createBiquadF
  const h=ac.createBiquadFilter();h.type='highpass';h.frequency.value=3200;h.connect(bus);for(let i=0;i<16;i++){const c=ac.createBufferSource(),e=ac.createGain(),T=t+.18+Math.random()*.75;c.buffer=buf;e.gain.setValueAtTime(.05+Math.random()*.16,T);e.gain.exponentialRampToValueAtTime(.0001,T+.035);c.connect(e).connect(h);c.start(T,Math.random());c.stop(T+.04)}};
 // touch sounds stand in for vibration, which iPads don't have; phones that can vibrate also do
 const knockTo=(ac,bus,noise,[f,to,len,vol,hiss])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,0);o.frequency.exponentialRampToValueAtTime(to,len);g.gain.setValueAtTime(vol,0);g.gain.exponentialRampToValueAtTime(.0001,len);o.connect(g).connect(bus);o.start(0);o.stop(len+.01);if(hiss){const n=ac.createBufferSource(),q=ac.createBiquadFilter(),e=ac.createGain();n.buffer=noise;q.type='lowpass';q.frequency.value=700;e.gain.setValueAtTime(hiss,0);e.gain.exponentialRampToValueAtTime(.0001,len);n.connect(q).connect(e).connect(bus);n.start(0,Math.random());n.stop(len)}};
-const KNOCK={click:[520,300,.035,.13],pop:[300,560,.07,.16],thump:[170,75,.1,.32,.12],clunk:[105,42,.2,.6,.4]};
+const KNOCK={click:[520,300,.035,.13],pop:[300,560,.07,.16],thump:[170,75,.1,.32,.12],clunk:[105,42,.2,.6,.4],press:[230,85,.15,.5,.16]};
 // eating: a quiet, round little nom with a soft crunch in it, well below the meows
 const munchTo=(ac,bus,noise)=>{const env=(g,t,v,len)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len)};[[0,.05],[.06,.035]].forEach(([t,v])=>{const n=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();n.buffer=noise;q.type='lowpass';q.frequency.value=1300;env(g,t,v,.05);n.connect(q).connect(g).connect(bus);n.start(t,.2+t);n.stop(t+.06)});const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(300,0);o.frequency.exponentialRampToValueAtTime(420,.04);o.frequency.exponentialRampToValueAtTime(230,.12);env(g,0,.09,.13);o.connect(g).connect(bus);o.start(0);o.stop(.14)};
 // make all the clips once, when the page opens
@@ -439,7 +442,7 @@ const happen=()=>LIFE[(S.lv/10|0)%LIFE.length](),lifeIn=s=>{clearTimeout(nextLif
 let scene='';const paint=()=>{const T=placeOf(S.lv),W=innerWidth,H=innerHeight,key=T.name+W+'x'+H;if(key===scene)return;scene=key;$('life').innerHTML='';lifeIn(3);const wide=W>H,side=wide?(W-Math.min(W-216,H-24))/2:W*.2,z=Math.max(.55,Math.min(1.25,side/185)),far=[];
  if(T.stars)for(let i=0;i<70;i++)far.push(ci(rnd(i)*W,rnd(i+500)*H*.62,1.4+i%3,'#fff',`opacity="${.45+(i%4)*.15}"`));if(T.bubbles)for(let i=0;i<34;i++)far.push(ci(rnd(i)*W,rnd(i+500)*H*.9,4+i%5*2.5,'#fff','opacity=".22"'));
  const at=(x,y,g,m,fl)=>`<g transform="translate(${x} ${y}) scale(${z*m})"><g class="${fl?'fl':''}">${g}</g></g>`,L=side/2,R=W-side/2;
- $('scene').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="${T.sky[0]}"/><stop offset=".75" stop-color="${T.sky[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>${far.join('')}${LAND[T.land](W,H,T.far,T.near)}${wide?at(L,H*.44,T.c,.95,1)+at(R,H*.34,T.d,.95,1)+at(L,H*.785,T.a,1)+at(R,H*.785,T.b,1):at(W*.13,H*.075,T.c,1,1)+at(W*.87,H*.075,T.d,1,1)+at(W*.13,H*.985,T.a,.95)+at(W*.87,H*.985,T.b,.95)}</svg>`;
+ $('scene').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sk" x2="0" y2="1"><stop stop-color="${T.sky[0]}"/><stop offset=".75" stop-color="${T.sky[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/>${far.join('')}${LAND[T.land](W,H,T.far,T.near)}${wide?at(L,H*.44,T.c,.95,1)+at(R,H*.47,T.d,.95,1)+at(L,H*.785,T.a,1)+at(R,H*.785,T.b,1):at(W*.13,H*.075,T.c,1,1)+at(W*.87,H*.075,T.d,1,1)+at(W*.13,H*.985,T.a,.95)+at(W*.87,H*.985,T.b,.95)}</svg>`;
  document.body.style.background=T.sky[0];document.querySelector('meta[name=theme-color]').content=T.sky[0];document.documentElement.style.setProperty('--edge',T.key);$('pal1').innerHTML=pal(T.coat[0],T.wear[0]);$('pal2').innerHTML=pal(T.coat[1],T.wear[1])};
 addEventListener('resize',paint);
 
@@ -516,7 +519,7 @@ const match=i=>{const b=L.bl[i],{k}=b,z=L.cats[k],mine=L,el=$('b'+i),cat=$('cat-
  const now=performance.now(),start=Math.max(0,(eating[k]||0)-now),end=start+meal.length*BITE,later=(t,f)=>setTimeout(()=>{if(L===mine)f()},t);eating[k]=now+end+180;fullAt=Math.max(fullAt,now+end);
  later(start,()=>{cat.classList.remove('joy');$('cats').append(roam)});
  meal.forEach((m,j)=>{later(start+j*BITE,()=>{cat.classList.remove('munch');cat.classList.add('open');roam.style.transform=`translate(${m.x*100}px,${m.y*100}px)`});
-  later(start+j*BITE+150,()=>{m.e.classList.add('bit');cat.classList.remove('open');cat.classList.add('munch');play('munch',1,.92+j%3*.09);buzz(10);crumbs((X+m.x)*100+50,(Y+m.y)*100+50,k)})});
+  later(start+j*BITE+150,()=>{m.e.classList.add('bit');cat.classList.remove('open');cat.classList.add('munch');play('munch',1.15,.92+j%3*.09);buzz(10);crumbs((X+m.x)*100+50,(Y+m.y)*100+50,k)})});
  later(end,()=>{cat.classList.remove('munch','open');roam.style.transform='';el.classList.add('empty');joy(k);sparks(X*100+50,Y*100+50,k);cheer();meow(k)});
  later(end+260,()=>el.remove());
  later(end+1100,()=>{if(b&&L.bl.some((q,j)=>q.k===k&&S.pos[j]>=0))cat.classList.remove('joy')});
@@ -560,7 +563,7 @@ $('redo').onclick=()=>{$('pause').hidden=true;load(S.lv)};$('choose').onclick=op
 $('pick').onclick=openList;$('close').onclick=()=>$('menu').hidden=true;$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').hidden=true};
 $('list').onclick=e=>{const b=e.target.closest('button');if(b&&canPlay(+b.dataset.i)){wake();$('menu').hidden=true;load(+b.dataset.i)}};
 $('again').onclick=()=>load(S.lv);// after a new win go to the next unsolved puzzle; after a replay just go to the following one if it is open
-$('next').onclick=()=>{const n=S.lv+1;load(!fresh&&canPlay(n)?n:upNext()%LEVELS.length)};
+$('next').onclick=()=>{play('press');buzz(18);const n=S.lv+1;load(!fresh&&canPlay(n)?n:upNext()%LEVELS.length)};
 // the hint button lights up after 30 seconds or 30 slides without feeding a cat; pausing stops the clock.
 // once lit it stays lit until it is pressed or another puzzle starts
 const STUCK={secs:30,slides:30};let idle=0,slides=0,resting=false;const calm=()=>{idle=slides=0;$('hint').classList.remove('lit')},nudge=()=>{if(!won&&!resting&&(idle>=STUCK.secs||slides>=STUCK.slides))$('hint').classList.add('lit')};
@@ -569,11 +572,17 @@ setInterval(()=>{if(won||document.hidden||!$('menu').hidden||!$('pause').hidden)
 const recharge=()=>{const h=$('hint');resting=true;h.classList.add('rest');h.setAttribute('aria-disabled','true');setTimeout(()=>{resting=false;h.classList.remove('rest');h.removeAttribute('aria-disabled');nudge()},10000)};
 // hint: the block wiggles and an outline shows where it goes; she makes the move herself
 $('hint').onclick=()=>{wake();if(resting){thump();return}if(won||drags.size||view.some(v=>v.hit||v.q.length))return;untip();const h=advise(L,S.pos);if(!h){const e=$('again');e.animate?.([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400,iterations:2});return}calm();recharge();$('b'+h.i).classList.add('tip');showGoal(h.i,h.to)};
-const mute=()=>{$('snd').setAttribute('aria-pressed',!S.mute);document.querySelector('.wav').style.display=S.mute?'none':'';document.querySelector('.off').style.display=S.mute?'':'none'};
-$('snd').onclick=()=>{S.mute=!S.mute;mute();save();if(!S.mute)meow()};
+// volume: slide it, or tap the speaker to switch the sound off and back on
+const mute=()=>{const v=S.mute?0:S.vol,b=$('bar');$('vol').style.setProperty('--v',v);$('vol').classList.toggle('quiet',!v);b.setAttribute('aria-valuenow',Math.round(v*100));$('snd').setAttribute('aria-pressed',!S.mute);document.querySelector('.wav').style.display=S.mute?'none':'';document.querySelector('.off').style.display=S.mute?'':'none';if(master)master.gain.value=loud()};
+const setVol=v=>{v=Math.max(0,Math.min(1,v));if(v<.04){S.mute=true}else{S.mute=false;S.vol=v>.97?1:+v.toFixed(2)}mute()},sample=()=>{save();if(!S.mute)meow('a')};
+const barAt=e=>{const q=$('bar').getBoundingClientRect(),up=q.height>q.width;setVol(up?(q.bottom-19-e.clientY)/(q.height-38):(e.clientX-q.left-19)/(q.width-38))};let sliding=null,before=1;
+$('bar').addEventListener('pointerdown',e=>{e.preventDefault();wake();sliding=e.pointerId;before=S.vol;try{$('bar').setPointerCapture(sliding)}catch(_){}barAt(e)});$('bar').addEventListener('pointermove',e=>{if(e.pointerId===sliding)barAt(e)});
+for(const t of['pointerup','pointercancel'])$('bar').addEventListener(t,e=>{if(e.pointerId!==sliding)return;sliding=null;wake();if(S.mute)S.vol=Math.max(.3,before);sample()});
+$('bar').addEventListener('keydown',e=>{const d={ArrowUp:.1,ArrowRight:.1,ArrowDown:-.1,ArrowLeft:-.1}[e.key];if(d){e.preventDefault();setVol((S.mute?0:S.vol)+d);sample()}});
+$('snd').onclick=()=>{S.mute=!S.mute;mute();sample()};
 const start=d=>{let s=d&&d.pos?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}// versions 4 and 5 had other puzzles under the same numbers: she keeps her number and solved marks, on a fresh board
  if(s&&(s.v===4||s.v===5))s={...s,v:6,pos:null};
- if(s&&s.v!==6)S.mute=!!s.mute;else if(s&&LEVELS[s.lv])S={v:6,lv:s.lv,pos:s.pos,done:Array.isArray(s.done)?s.done:[],mute:!!s.mute};mute();if(!canPlay(S.lv)){S.lv=upNext()%LEVELS.length;S.pos=null}load(S.lv,S.pos)};
+ if(s&&s.v!==6)S.mute=!!s.mute;else if(s&&LEVELS[s.lv])S={v:6,lv:s.lv,pos:s.pos,done:Array.isArray(s.done)?s.done:[],mute:!!s.mute,vol:s.vol>=0&&s.vol<=1?+s.vol:1};mute();if(!canPlay(S.lv)){S.lv=upNext()%LEVELS.length;S.pos=null}load(S.lv,S.pos)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 window.catGame={happen,eatMs:()=>Math.max(0,fullAt-performance.now()),LEVELS,PLACES,load,canPlay,MEOW,BANK,soundsReady,walk,route,audio:()=>({ac,master}),size:()=>N,parse,advise,inCat,flood,grid,meowTo,fwBus,whistleTo,boomTo,state:()=>S};
 if(location.protocol.startsWith('http')&&'serviceWorker'in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
