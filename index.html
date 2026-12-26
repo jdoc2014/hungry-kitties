@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Hungry Kitties</title>
-<meta name="claude:search" content="A touch puzzle game for young children. Slide rounded colored blocks around a 6 by 6 board and push each one into the cat of the same color, which meows. 100 levels, with bolted-down stones in the way, a hint button that lights up when a player is stuck, a pause menu, fireworks for each solved puzzle, no timer, no lives and no ads. Bright cartoon cats on a teal background; a sliding block puzzle like the traffic jam game.">
+<meta name="claude:search" content="A touch puzzle game for young children. Slide rounded colored blocks around a 6 by 6 board and push each one into the cat of the same color, which meows. 100 levels, with heavy rocks in the way, a hint button that lights up when a player is stuck, a pause menu, fireworks for each solved puzzle, no timer, no lives and no ads. Bright cartoon cats on a teal background; a sliding block puzzle like the traffic jam game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hungry Kitties"><meta name="theme-color" content="#86dcdc">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -19,7 +19,8 @@ button{font:inherit;color:var(--ink);border:0;cursor:pointer;touch-action:manipu
 .key:active{transform:translateY(4px);box-shadow:0 2px 0 #4aa9b0}
 .key svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 #pick{font-size:34px}
-.key.lit{background:#ffd93b;box-shadow:0 6px 0 #d19a08,0 0 0 7px #fff,0 0 34px 16px #fff6a8;animation:lit .55s infinite alternate ease-in-out}@keyframes lit{to{transform:scale(1.16)}}
+.key.lit{background:#ffd93b;box-shadow:0 6px 0 #d19a08,0 0 0 7px #fff,0 0 34px 16px #fff6a8;animation:lit .55s infinite alternate ease-in-out}#hint{position:relative;overflow:hidden}#hint svg{position:relative}#hint.rest{color:#8d86a0}#hint.rest:active{transform:none;box-shadow:0 6px 0 #4aa9b0}#hint.rest::before{content:'';position:absolute;inset:0;background:#c3ced2;transform-origin:top;animation:refill 10s linear forwards}@keyframes refill{to{transform:scaleY(0)}}
+@keyframes lit{to{transform:scale(1.16)}}
 button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 @media(orientation:portrait){#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}aside{height:auto;flex-direction:row;justify-content:center}aside .pal{margin:0;width:clamp(76px,16vw,150px)}#board{width:min(100vw - 24px,100vh - 380px);width:min(100vw - 24px,100dvh - 380px)}}
 .b{cursor:grab}.b.on{cursor:grabbing}.b.on .lift{transform:translateY(-7px)}.lift{transition:transform .12s}
@@ -43,7 +44,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .acts{display:grid;gap:14px;margin-top:18px;width:min(76vw,400px)}.acts button{min-height:66px;border-radius:28px;background:#fff;font-size:24px;padding:10px 20px;box-shadow:0 5px 0 #dcc3a2}.acts .main{background:#ff7fb0;color:#fff;font-size:30px;min-height:80px;box-shadow:0 6px 0 #c93f78}.acts button:active{transform:translateY(3px)}
 #note{margin:0 0 14px;text-align:left}#list h2{grid-column:1/-1;margin:10px 0 0;font-size:24px;text-align:left}#list .up{box-shadow:0 0 0 5px #ff7fb0}
 #list button{height:60px;border-radius:20px;background:#f7e3cb;font-size:25px;padding:0}#list .done{background:#6fce4f;color:#173d0b}#list .now{box-shadow:0 0 0 5px #8a63c9}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}#hint.rest::before{animation-duration:10s!important}}
 </style></head><body>
 <div id="app">
 <aside><button class="key" id="pick" aria-label="Choose a level">1</button><button class="key" id="stop" aria-label="Pause"><svg viewBox="0 0 40 40"><path d="M14 9v22M26 9v22" stroke-width="7"/></svg></button><button class="key" id="again" aria-label="Start this level over"><svg viewBox="0 0 40 40"><path d="M9 12A14 14 0 1 1 6 22M9 4v9h9"/></svg></button><svg class="pal" id="pal1" viewBox="-105 -100 215 205" aria-hidden="true"></svg></aside>
@@ -56,108 +57,106 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 <script>
 {
 // Each level: 36 squares (6 rows of 6) or 49 (7 rows of 7) (. empty, # wall, a-g cat, 0-9 block number) and the color letter of each block.
-const LEVELS=[["....11c.##1...g21....2..e.......0000", "gec"],
-["0....#0.......e.22....1..a..11...#d1", "dea"],
-["..2..d..2.10..e.10.....0f##.....#...", "efd"],
-["......d222g....111.#c3..f333..00..##", "dcfg"],
-["...e#..00.#.2a33..2.331f.#.11..#b1..", "bafe"],
-["b.2a33.22.33..f...011...0....#.d#..#", "abdf"],
-["c33a....1....b11####......0022....e.", "acbe"],
-[".f.1...0012..0012g###..3c...33.....b", "bgcf"],
-["2.f...211.b#110..#d.0a4#.3.44..33..g", "dagbf"],
-["d444b#300.##300f........c.111e222...", "dcbfe"],
-["a..2....d22..002..1.00e.111.3.#f..3#", "fdea"],
-[".####..0.....0..f.b133..21133g22.c..", "gfcb"],
-["22....2.00.d..0.#..#0.11b..3.1..e3.g", "bdeg"],
-["....f3000113.0..1..2e.1.#2..a##g...#", "egfa"],
-[".###.b0d....001....11.c..31.22.3###f", "cdbf"],
-[".11.0.#1.b0.#1.00e22a..#22.33#....f.", "abfe"],
-["..a1...111..#d...#...00eg300...3.22.", "geda"],
-["......######0..11e03332..3.c2.d...2g", "cged"],
-["...f....###3.22.b3.2211.00..11.a..c.", "fabc"],
-["#.c1.....1f.b..22200332g4..33.4.a..#", "gabcf"],
-["..f.3#c0.13##001d##g01.##4422.#..2a.", "dagfc"],
-[".2.....2.a3300444..04.g.b1....#1e..d", "adbge"],
-["#b...#2..c.122.311d..31..0a4.f.044..", "facdb"],
-["....e....00...a10.c3310.3322.d#.b44#", "abedc"],
-["..222ca.1133#.e1.3#..000#.....#...g.", "ecga"],
-["#..2..#b.2.##022d..0.333..11...a11.e", "dbea"],
-["........2.d...2.3.a00133#001e##f.11#", "edfa"],
-["...1e#0.f1..0..1..00.222..33...b33c.", "fbce"],
-["#####..3b..0d31100.3210c.22......a..", "badc"],
-["...e...c...#..112.....2b#g.02.33302.", "ebgc"],
-["g#.d#...222..33.0f.c1100...1..#..1.#", "gdcf"],
-[".30...e30.#.11.c#.1122......f#.g#...", "gfec"],
-["..a33.000.33....11.e.11#.22..#b...f#", "fabe"],
-["..##.d...00.b2220033..1...g11.a..1..", "gbad"],
-[".g.....03.d.e03.22001112...1.2.#b..#", "degb"],
-["c..b.......g200.##200...23311#.#a11#", "acbg"],
-["##.4g..#d433.#.111c.221...000...f..b", "cgdfb"],
-["0####.0.d.33..133b.f1.44..2.44c.2.e.", "dbefc"],
-["...00.#e1.00..1c..44433b4f223#....d.", "edbfc"],
+const LEVELS=[["....f2##00.21.0...1....g1...##1.b...", "fbg"],
+["..2.a...2....d...1.####1..b.0.....0.", "bda"],
+["..a.##22.0...b.0....1..e..111.##....", "abe"],
+[".a..22..1#22.11#...1#...00#e.......c", "cae"],
+["00..e.00....1.....1..c2.1g..2.1..###", "gce"],
+["..d..022..#0.c...0......e.111...#.##", "dce"],
+["..e.2#....22.....0....10a..110#..g10", "aeg"],
+["#..e2..00.22.0032..g.3..1..3.c11f..#", "egcf"],
+["..####c33..g.12222.11...b..a...00...", "abcg"],
+["..33a....33.0..22.00d.2.0####f.b.111", "abfd"],
+["..13...f13a#..13..e....2..0.g2.000..", "gaef"],
+["g..f.......b...333.22...0.22.d0#11..", "fbdg"],
+[".c.00...2.00.122...11..a.1f.....##..", "acf"],
+["e.1111..0....00.g.#02..#f.2.....2...", "fge"],
+["#....##.1..#.01.d2.011.2.0.f.2.a....", "daf"],
+["..c.......1...0211g0021....2..##.e..", "ecg"],
+["....##..1a2...112..f.1....00..##0.b.", "abf"],
+["##c.##....b.a..0..2.f00.21130.2113..", "bafc"],
+[".d.333...00.#2220.#c.20.#.1...g.11b.", "bcdg"],
+["..22.b..22...f111.#..33#.00.e.g.00..", "egfb"],
+[".0.2...0d2.#a0.3.##.33b.#.3.11...e..", "bead"],
+[".e32.b..32...#d2...111.0.c..00..#..#", "debc"],
+[".#3.g..#311.....0.a.000...22.b.c.2..", "gcab"],
+[".#.....#c.00...00..g.111...d#.22..#.", "dcg"],
+["....b.a..11....11##...2..0002....f..", "afb"],
+[".#.......g..11.22.1100...00d..c...#.", "gdc"],
+["1g....122a#.1.2...1..0.....0.c..00..", "gac"],
+["#.g....222..00011....d1.e..........#", "ged"],
+["f11....1.###0..22.00.2....#..g..#d..", "dgf"],
+["e..##...2.g..d2200.11244..a3.f.##3..", "egafd"],
+[".#b.#...222ed..2....300..f34.c.114..", "cdfbe"],
+["d.111...f...0022a..b.24.33..4e3....#", "fabed"],
+["20f...20..g.2011..b4.33e.4.33.###c..", "gfcbe"],
+["e...d..333.2#a3.22440.f#.00...c0.11.", "faced"],
+["....b.c11444...0...f30....300ea22###", "febca"],
+[".c.33...33..a..00f#.1..#..11e.22.1..", "ecaf"],
+["##g.##e..03311.00.11..02..a.22....c2", "cgae"],
+["d.0.....02a.3.02..3111....c1...#..#b", "bacd"],
+[".b.3g..0033..0..31f02e11.22.#.....#.", "gbfe"],
+[".a..e.22333.c..3...100b..10....1..##", "eabc"],
+[".#.....#..e.g.003.11103c.d2.#...2.#.", "gced"],
+[".e......##.g.322...3220.c..100..b1.0", "bceg"],
+["#.a33##00.3#c00e....2...4.21114g...f", "fgaec"],
+[".44f33111....d1.c...00.2b.0022##.g##", "fcgdb"],
+["a.2333..2.b...40..c.401...4011##f.1e", "cbafe"],
+["..b....44.e#a33..#33222.011..g0..f..", "feabg"],
+["3e1...31100g.1..0.b42d...42...####a.", "dbeag"],
+["##2a..442..e.d.011..00..c.3b...33.##", "adbec"],
+[".e..#..11.#.f.10.....0.a.33022.3.d.#", "fade"],
+[".333.f##.22...22a.111....01.##d0.g..", "agdf"],
+[".g#.a....00.e22.0..33.0c331....11#..", "geca"],
+["....c...d...3111.f33222.000a...0#...", "dafc"],
+["#.....22..0..g..003.1.0a311f..c1...#", "gacf"],
+["#.100.#211..a213...2.3e...#...d..g..", "dega"],
+[".b.1.e3311..g..#.....#.2...#.2f00#..", "egbf"],
+["...c22.11333e11.d.#4...##4000#.a.0f.", "daefc"],
+["#.c..#.2.1e.2211..2.333gb44...#00.d#", "gdebc"],
+["a..11b3.00..33.00#c344d..2222....e..", "eacdb"],
+[".30#.b.30c..f33.1.22..14...114a.#d44", "afcdb"],
+["#..g..c21.00421..a4.11...f33....33d#", "fcgad"],
+[".00.##.004.3.c44g3.2411.b2..1...e.1a", "aegcb"],
+["#222.bf.2.33.00111.00....a..d......#", "dfba"],
+["..g.2..00022.33.2d.111...1..e.b#..#.", "egbd"],
+[".1113.#01.3#.0..d..0.22.b0.22...f..g", "dfgb"],
+["g2...d.21.33.11.3...1.00..a.00#...b#", "abdg"],
+[".e...b.22233g.2.13#..11#...00..f00..", "gbfe"],
+[".1112....22..d.0.e33.0..3300f.a..#..", "dafe"],
+["11..c.f1.22#333.0...b.00....0.###..d", "fbdc"],
+["..##.4.0##e400b.330..33.22..1af..c1.", "fbeca"],
+["..22c.e4.22144d.1133001.g..b..##..##", "cbdeg"],
+[".0c..f#01..#d.1.223314b.3314.....4.g", "dbfgc"],
+["..3.44.#311c.g000...0.2.a.222d...f..", "cgadf"],
+["a.33##1.30d.1.000..g..22..442e##.b..", "ebdga"],
+["c.2...0022b..02.44..a..433.111f.##.g", "abfcg"],
+["..11...d.2.f...200#.b20#..3344.c.3a.", "abfcd"],
+["e.1....41d...4000g....33.f22a....#..", "afedg"],
+["#....a#d4400.3300..33..f.11b2#.g1.2#", "bdafg"],
+["...###.f.2c..3322.e.102..110.a.g.44.", "gcfae"],
 ["..e4..a..4c#.111.##g.22.#002...0033b", "acegb"],
-[".f..a..1122..0.22be0##.433...433.c..", "fbeca"],
-["..2c.#.4222.a4...d.10g3..1003...f...", "dcgaf"],
-["#.a..0#....0.c.31b.4.311.4.22#d422e#", "eacdb"],
-["...f.#d00...0044a..g221...3311#.e.1.", "agdfe"],
-["f.3b.#4033.g40e....0..22.11.2d#.1.2.", "dbefg"],
-["###....0.c33e00.41.20441.2g...b...d.", "cgdbe"],
-["..##3f.g##33.44b...44001c..001..22.a", "gbfca"],
-[".a....330.e.#.0..#21111.222..f...g..", "aefg"],
-[".d111...133e....0..22.0.g.200c######", "decg"],
-[".g..e..333..#.022..00.2#.11.2.a11.d.", "edga"],
-["...d#.#.0.11f.03....03...222e#.#c2..", "fedc"],
-["f...##.2..c..2211..2.11..3330ea3.000", "ceaf"],
-[".b00.e.3333.....1..g.11##.22d##22...", "dbge"],
-["..f.....00a1.20011c223.....3.d.###.#", "dfac"],
-["#333d#..3.....100a.b10...210e..22...", "bdea"],
-["b111..#.1.e#...333.0003.f..2.....2a.", "eafb"],
-["#.d..3.20003.20.33...1..e.11g...f...", "gdfe"],
-["#...3.#4a.3..4...fc.00002.e..#211.d#", "acfed"],
-[".4..1e443.1.f2301..2.00..2.c..d.##.g", "fcegd"],
-["c.01...001.a.f222..443..#..3.#.d.3.e", "afedc"],
-["d0.c..#03.2##0322#.132.e.1f44.b.##44", "bcfed"],
-["..d0.#f1.02#11.02##1.3a.#443..#.c..g", "acgfd"],
-["33.00.f..a.#11.4441.22.ec..2....g2.#", "feagc"],
-["...c.....1..d441.f44000..b333.#.22a#", "badcf"],
-["..a...400.f244.222c1.33.#1..33#e...g", "caefg"],
-[".011.ea0....#33.c#.33.4.g2244......f", "fgcea"],
-[".11..gb1422.#.4.d..330.#33.00c..f...", "bdfgc"],
-["c.#..f..#a4...#3441133.4e2.000.22.0g", "efagc"],
-["55344e.a34.2##..22f..g2.00011..b..d.", "gedbaf"],
-["..d3...4.33ae4000.#..22##c.22#..11f.", "acdef"],
-[".c...g11.d.0.1...044223.a.2b3..##33.", "cbadg"],
-["...d..g113.a.1133344..20.4#.20f..c..", "dfacg"],
-[".d.1.a#.11..#.1.2.#.b.2.00332fg.344.", "bfdga"],
-[".##e3..b.33a221.3.2.144.00.g4..f.##.", "bgafe"],
-["440.2..00.2g...c2.e11.2#.1133..d..b.", "dgbec"],
-["....a.g3244#3320.#3550....f..1c..##1", "gcafgg"],
-["550....20a44#200.b.e33.#.11.c.......", "ebcaee"],
-["#..13##.g13#0021.c002.55.a4.55..4..b", "gabcbg"],
-["..b22....22gf.311.00331.5..a145##..4", "agfbgb"],
-["....f5.e..55330000..44...1122#.g#2a#", "fegafe"],
-["..0.d#.g00.#...044..53112.531.2f53b.", "fgbdbg"],
-["g43###143b..1...0011225..a225e###d..", "aebgdd"],
-["33##...3.d55c14220.14.00.1.b0..g##..", "dbgcgb"],
-[".c...f224...a.4g0..33.0b..##15e.##15", "ecgfba"],
-["..b..a..3333.g111#442.0#.22f0#c....#", "cfbga"],
-["..333dg1.44..144e.2000..2.b0.#....a.", "edabg"],
-[".33.11.g3.4a..0.4##.0.f..0022..e.22d", "gfaed"],
-["..33.d.b33..#10.c.#10044#a22.4#.#.e.", "becad"],
-[".###..b0.a...02..e33211.442.c..g###.", "gbcae"],
-["#4...f.4e1.3.421.3b.21...000.a.g0..#", "egabf"],
-["22..c4f23..4.2331...311.e..500.#.5#b", "cfbebb"],
-["#333.#a.0.e..00544.0554g.2211.22.d1.", "agedad"],
-["##f.##440.33d.0a..2200.e..11..#g55b#", "gbafed"],
-["4...g.4f1155..113322.b3..22.00#d..0#", "bgfdgf"],
-["#a333##.20.#f.20.e.1.c...15544b15.d.", "bdceaf"],
-["#.a#.d#2.#44.2011...0.1ge.#33#..#c.#", "cedga"],
-["#.c5.##155b#.122...440.a.4003..4e033", "cebaae"],
-[".1d.3.11133.0003.c..2b.5g.2255.4425#", "dbgcdb"],
-[".c11e..3....g3440..3300d.25b..a25###", "gbdeca"],
-[".f22.#.22..e033b.50314.5a1144c#1d...", "cbaefd"]];
-// where each of the original 20 puzzles is now, so saves from version 4 keep their solved marks
-const MOVED=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 24, 45, 46, 67, 68, 83, 84, 94, 98, 99];
+["#g3..##33a.#0.111d0.1....c.4e....422", "aecdg"],
+[".2441b22a.1..2.011.3.0.c.3005.#d.55#", "dabcba"],
+["...e54#.1554#1123d#1.233c0023#...g.#", "dcegec"],
+["33a.22..522bc.5100.1114....g4.e.##4d", "gcaebd"],
+[".44..e3.4c..300.1132221fa255..##55##", "cafeff"],
+["...d..00335501##.g.1.b.4f.2244..##.a", "fdgabb"],
+[".#g33..#033c.#0.4.#.0.4.#.e.11d.22.b", "bcdeg"],
+["3..0.c3e.01.44201#.22.d#.f...##..g..", "egcdf"],
+[".33d4.#...4b..00...f200...211#e22a..", "fbdea"],
+[".c..g#..200#.22.00e2.1..#3.1a4#3b..4", "bcage"],
+["e..0f.#000.##33..#a....42211442.d..g", "dgfea"],
+[".g4..b1.4c.512...522.000f330.##33..#", "gfcbfg"],
+[".g1.55.11d...103..b.034a#.234##.2.f#", "dbfagf"],
+[".d........g.#00.1#f2001..25443.b55e3", "gfedbg"],
+[".22.e.c011.#.0144.00..g#a.33.#..b...", "ecagb"],
+["..2.a.e.2144.111..#...c#f.000...d33.", "efacd"],
+["a1.c...1.33f.422.##42.00442.00.b..e.", "cfbae"],
+["44...e#a.22.#.022.g10.f#.10.3#.c..3.", "efcag"],
+[".41.0ef41.05..1205.a1205#..g33##...b", "gefabg"],
+["1c.00.1120.#1222.#.e5.d#..543#b5543.", "bedcbd"],
+[".#41.d.#4133g..133.2.e..2255#.c000#.", "gcdegd"]];
 let N=6,SIDE=600; // squares per side; set by parse() from the level, 6 or 7
 const $=i=>document.getElementById(i),KEY='cat-color-puzzle';
 // letter: [name, main, shade, light]
@@ -186,7 +185,7 @@ const advise=(L,pos,cap=20000)=>{for(let i=0;i<pos.length;i++)if(pos[i]>=0){cons
  const seen=new Set([pos.join()]),q=[{s:pos,f:null}];for(let h=0;h<q.length;h++){const{s,f}=q[h];for(let i=0;i<s.length;i++)if(s[i]>=0){for(const p of flood(L,i,s[i],grid(L,s,i)).q){if(p===s[i])continue;const n=s.slice();n[i]=p;const k=n.join();if(seen.has(k))continue;seen.add(k);const m=f||{i,to:p};for(let j=0;j<n.length;j++)if(j!==i&&n[j]>=0&&canMatch(L,n,j)!==undefined)return m;if(seen.size>cap)return null;q.push({s:n,f:m})}}}return null};
 
 // ---- sound: one bright cartoon meow, made in code ----
-let S={v:5,lv:0,pos:null,done:[],mute:false};
+let S={v:6,lv:0,pos:null,done:[],mute:false};
 // Every effect is one ready-made clip in BANK, so a sound costs one small player however busy the screen is.
 // iPads cut a page's audio off when the app is left, the screen locks or a call comes in, sometimes while still
 // reporting it as running, so each touch checks that the clock is really moving and starts a new audio context if not.
@@ -250,11 +249,12 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const drawBlock=(b,i)=>{const[nm,a,d]=COL[b.k],C=b.cells.map(([r,c])=>[c*100+50,r*100+50]),has=(r,c)=>b.cells.some(q=>q[0]===r&&q[1]===c);let p='',sq='';b.cells.forEach(([r,c],j)=>{const[x,y]=C[j];p+=`M${x} ${y}h.01`;if(has(r,c+1))p+=`M${x} ${y}h100`;if(has(r+1,c))p+=`M${x} ${y}v100`;if(has(r,c+1)&&has(r+1,c)&&has(r+1,c+1))sq=`<rect x="${x}" y="${y}" width="100" height="100" fill="${a}"/>`});
  const ln=(w,col,x)=>`<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
  return `<g class="b" id="b${i}" role="button" tabindex="0" aria-label="${nm} block">${ln(86,'#5b3a7a','opacity=".22" transform="translate(4 11)"')}<g class="lift">${ln(86,d,'transform="translate(0 5)"')}${ln(84,a,'transform="translate(0 -2)"')}${sq}${C.map(([x,y])=>`<ellipse cx="${x-15}" cy="${y-22}" rx="13" ry="7" fill="#fff" opacity=".55" transform="rotate(-18 ${x-15} ${y-22})"/>`).join('')}</g></g>`};
-// neighbouring stones fuse into one heavy slab, sunk into the board and bolted down
-const stones=W=>{const at=new Set(W),X=p=>p%N*100,Y=p=>(p/N|0)*100,rt=p=>p%N<N-1&&at.has(p+1),dn=p=>at.has(p+N);let a='',b='',c='',d='';
- for(const p of W){const x=X(p),y=Y(p),w=rt(p)?200:100;a+=`<rect x="${x-3}" y="${y-2}" width="${w+6}" height="112" rx="12"/>`;b+=`<rect x="${x+1}" y="${y+4}" width="${w-2}" height="97" rx="10"/>`;c+=`<rect x="${x+1}" y="${y-5}" width="${w-2}" height="86" rx="10"/>`+(dn(p)?`<rect x="${x+1}" y="${y+40}" width="98" height="100"/>`:'');
-  const v=(p*7)%3;d+=`<path d="M${x+12} ${y+3}h76" stroke="#8d97aa" stroke-width="6"/><path d="${v===0?`M${x+30} ${y+22}l14 17-8 13 17 16`:v===1?`M${x+72} ${y+20}l-16 15 5 14-20 13`:`M${x+26} ${y+50}l19-9 12 10 17-14`}" stroke="#3a4150" stroke-width="5"/>`+[[16,15],[84,15],[16,64],[84,64]].map(([q,z])=>`<circle cx="${x+q}" cy="${y+z}" r="7.5" fill="#2c323e" stroke="none"/><circle cx="${x+q-1.5}" cy="${y+z-2}" r="4" fill="#a7b0c0" stroke="none"/>`).join('')}
- return `<g fill="#3b2a4d" opacity=".3">${a}</g><g fill="#2f3542">${b}</g><g fill="#5c6577">${c}</g><g fill="none" stroke-linecap="round" stroke-linejoin="round">${d}</g>`};
+// rocks: craggy boulders lit from the top left; neighbours are wedged together into one pile
+const ROCK=[{o:'8 62 14 30 34 8 64 4 88 22 97 56 88 86 60 97 26 95',t:'14 30 34 8 64 4 58 28 32 40',r:'64 4 88 22 97 56 74 60 58 28',f:'32 40 58 28 74 60 62 82 30 76',c:'M40 46l12 12-4 14M52 58l12 2'},
+ {o:'4 54 18 20 46 5 78 12 95 38 96 70 76 95 36 97 10 84',t:'18 20 46 5 78 12 64 32 36 36',r:'78 12 95 38 96 70 76 72 64 32',f:'36 36 64 32 76 72 48 84 24 66',c:'M58 40l-8 16 8 12M50 56l-14 2'},
+ {o:'6 70 8 36 28 10 56 6 86 16 96 48 92 82 66 97 24 96',t:'8 36 28 10 56 6 70 26 40 38',r:'56 6 86 16 96 48 80 64 70 26',f:'40 38 70 26 80 64 56 82 26 70',c:'M46 46l14 8 2 16M60 54l10-8'}];
+const rock=(x,y,k,z=1)=>{const q=ROCK[k%3],g=(v,c)=>`<polygon points="${v}" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;return `<g transform="translate(${x+50-50*z} ${y+48-50*z}) scale(${z})"><polygon points="${q.o}" transform="translate(3 7)" fill="#3b2a4d" stroke="#3b2a4d" stroke-width="8" stroke-linejoin="round" opacity=".28"/><polygon points="${q.o}" fill="#5d5853" stroke="#5d5853" stroke-width="6" stroke-linejoin="round"/>${g(q.r,'#7b756e')}${g(q.f,'#96908a')}${g(q.t,'#bdb8b0')}<path d="${q.c}" fill="none" stroke="#5d5853" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6f6a64"><circle cx="38" cy="66" r="2.6"/><circle cx="66" cy="70" r="2.2"/><circle cx="84" cy="44" r="2.4"/></g><g fill="#dcd8d1"><circle cx="38" cy="22" r="2.8"/><circle cx="54" cy="17" r="2"/></g></g>`};
+const stones=W=>{const at=new Set(W);let a='',b='';for(const p of W){const x=p%N*100,y=(p/N|0)*100;if(p%N<N-1&&at.has(p+1))a+=rock(x+50,y+8,p+1,.62);if(at.has(p+N))a+=rock(x,y+50,p+2,.7);b+=rock(x,y,p*7+(p/N|0))}return a+b};
 const place=i=>{const e=$('b'+i);if(e){const v=view[i],b=L.bl[i],cx=b.w*50,cy=b.h*50;e.setAttribute('transform',`translate(${(v.x+(v.nx||0)+cx).toFixed(2)} ${(v.y+(v.ny||0)+cy).toFixed(2)}) scale(${(1+(v.sx||0)).toFixed(4)} ${(1+(v.sy||0)).toFixed(4)}) translate(${-cx} ${-cy})`)}};
 const joy=(k)=>{const e=$('cat-'+k);e.classList.add('joy');e.firstElementChild.classList.remove('hop');void e.getBoundingClientRect();e.firstElementChild.classList.add('hop')};
 const load=(i,pos)=>{clearTimeout(timer);calm();S.lv=i;L=parse(i);S.pos=pos&&pos.length===L.pos.length&&pos.every((p,j)=>p<0||((p/N|0)+L.bl[j].h<=N&&p%N+L.bl[j].w<=N&&fits(L.bl[j],p,grid(L,pos,j))))?pos:L.pos.slice();won=false;shows++;drags.clear();$('win').hidden=true;bd.setAttribute('viewBox',`-36 -36 ${SIDE+72} ${SIDE+72}`);$('pick').textContent=i+1;bd.classList.remove('dance');
@@ -305,14 +305,17 @@ $('pick').onclick=openList;$('close').onclick=()=>$('menu').hidden=true;$('menu'
 $('list').onclick=e=>{const b=e.target.closest('button');if(b){wake();$('menu').hidden=true;load(+b.dataset.i)}};
 $('again').onclick=()=>load(S.lv);$('next').onclick=()=>load((S.lv+1)%LEVELS.length);
 // the hint button lights up after 15 seconds or 12 slides without feeding a cat; pausing stops the clock
-const STUCK={secs:15,slides:12};let idle=0,slides=0;const calm=()=>{idle=slides=0;$('hint').classList.remove('lit')},nudge=()=>{if(!won&&(idle>=STUCK.secs||slides>=STUCK.slides))$('hint').classList.add('lit')};
+const STUCK={secs:15,slides:12};let idle=0,slides=0,resting=false;const calm=()=>{idle=slides=0;$('hint').classList.remove('lit')},nudge=()=>{if(!won&&!resting&&(idle>=STUCK.secs||slides>=STUCK.slides))$('hint').classList.add('lit')};
 setInterval(()=>{if(won||document.hidden||!$('menu').hidden||!$('pause').hidden)return;idle++;nudge()},1000);
+// after each hint the button needs 10 seconds to refill, even if she changes puzzles
+const recharge=()=>{const h=$('hint');resting=true;h.classList.add('rest');h.setAttribute('aria-disabled','true');setTimeout(()=>{resting=false;h.classList.remove('rest');h.removeAttribute('aria-disabled');nudge()},10000)};
 // hint: the block slides itself one useful step
-$('hint').onclick=()=>{wake();calm();if(won||drags.size||view.some(v=>v.hit||v.q.length))return;untip();const h=advise(L,S.pos);if(!h){const e=$('again');e.animate?.([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400,iterations:2});return}const lv=S.lv,was=S.pos.join();$('b'+h.i).classList.add('tip');setTimeout(()=>{if(S.lv!==lv||S.pos.join()!==was||drags.size)return;untip();walk(h.i,route(flood(L,h.i,S.pos[h.i],grid(L,S.pos,h.i)).from,h.to))},1100)};
+$('hint').onclick=()=>{wake();if(resting){thump();return}if(won||drags.size||view.some(v=>v.hit||v.q.length))return;untip();const h=advise(L,S.pos);if(!h){const e=$('again');e.animate?.([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400,iterations:2});return}calm();recharge();const lv=S.lv,was=S.pos.join();$('b'+h.i).classList.add('tip');setTimeout(()=>{if(S.lv!==lv||S.pos.join()!==was||drags.size)return;untip();walk(h.i,route(flood(L,h.i,S.pos[h.i],grid(L,S.pos,h.i)).from,h.to))},1100)};
 const mute=()=>{$('snd').setAttribute('aria-pressed',!S.mute);document.querySelector('.wav').style.display=S.mute?'none':'';document.querySelector('.off').style.display=S.mute?'':'none'};
 $('snd').onclick=()=>{S.mute=!S.mute;mute();save();if(!S.mute)meow()};
-const start=d=>{let s=d&&d.pos?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(s&&s.v===4){const was=Array.isArray(s.done)?s.done:[],d=was.filter(i=>i<20).map(i=>MOVED[i]),up=LEVELS.findIndex((_,i)=>!d.includes(i)),stay=s.lv<10;s={v:5,lv:stay?s.lv:up,pos:stay?s.pos:null,done:d,mute:s.mute}}
- if(s&&s.v!==5)S.mute=!!s.mute;else if(s&&LEVELS[s.lv])S={v:5,lv:s.lv,pos:s.pos,done:Array.isArray(s.done)?s.done:[],mute:!!s.mute};mute();$('pal1').innerHTML=pal('tux');$('pal2').innerHTML=pal('sia');load(S.lv,S.pos)};
+const start=d=>{let s=d&&d.pos?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}// versions 4 and 5 had other puzzles under the same numbers: she keeps her number and solved marks, on a fresh board
+ if(s&&(s.v===4||s.v===5))s={...s,v:6,pos:null};
+ if(s&&s.v!==6)S.mute=!!s.mute;else if(s&&LEVELS[s.lv])S={v:6,lv:s.lv,pos:s.pos,done:Array.isArray(s.done)?s.done:[],mute:!!s.mute};mute();$('pal1').innerHTML=pal('tux');$('pal2').innerHTML=pal('sia');load(S.lv,S.pos)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
 window.catGame={LEVELS,MEOW,BANK,soundsReady,walk,route,audio:()=>({ac,master}),size:()=>N,parse,advise,inCat,flood,grid,meowTo,fwBus,whistleTo,boomTo,state:()=>S};
 if(location.protocol.startsWith('http')&&'serviceWorker'in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
