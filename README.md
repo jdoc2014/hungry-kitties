@@ -6,6 +6,7 @@ On an iPad, open the game's web page in Safari, tap Share, then Add to Home Scre
 
 - `index.html` is the whole game. `sw.js` keeps it available offline.
 - 200 puzzles. 1 to 100 are on a 6 by 6 board and climb from 3 slides to 12; 101 to 200 are 7 by 7, climb from 10 to 16 and add a turquoise kitty. Keep existing puzzles in place when adding more, because saved progress refers to them by number.
+- Each square of a block carries one fruit or vegetable in the block's color (`FRUIT` on odd puzzles, `VEG` on even ones); the cat eats them one by one.
 - The scenery and the side cats' outfits change every ten puzzles (`PLACES` and `WEAR` in `index.html`).
 - `tools/gen.cpp` and `tools/pick.py` make new puzzles. `tools/check.cjs` tests the game and `tools/sound.cjs` its sound and hint button.
 
