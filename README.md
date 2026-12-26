@@ -23,7 +23,7 @@ Cat meowing x5 by peridactyloptrix (214759), MAD CAT ! by temawas (133047). `too
 
 - 100 puzzles in ten worlds, 500 words, each used once, from "cat" to end-of-first-grade words such as "because". Puzzles come in order; there is no skipping and no hint button, on purpose.
 - Words run left to right or top to bottom and never share a letter.
-- After finding a word, the child reads it and picks its picture out of three, or four from world 6 on. Wrong choices look like the word on purpose (cat, cap, car). A word with no picture is said aloud and picked from written words.
+- After finding a word, the child reads it and picks its picture out of three, or four once 50 puzzles are done (world 6). Wrong choices look like the word on purpose (cat, cap, car). A word with no picture is said aloud and picked from written words.
 - One pick only. Right earns a star. Wrong earns none: the voice reads the word, the right card lights up and the game moves on. The word is back after two more puzzles (`WAIT`), in the fifth word's spot. With three or more misses the whole puzzle comes back after three more (`REDO`) instead.
 - My words lists every word met, 15 to a page: green for right, red for missed. Tapping one asks it again.
 - Stars buy things in the star store (`ITEMS`), and each finished world gives a prize.

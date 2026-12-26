@@ -183,7 +183,7 @@ const WAIT=2,REDO=3;
 const plan=()=>{const c=S.count,r=S.redo.find(x=>x.at<=c);
  if(r){S.redo=S.redo.filter(x=>x!==r);return{kind:'redo',p:r.p,set:r.set}}
  const ready=S.due.filter(d=>d.at<=c).map(d=>d.t);
- if(S.next<PUZ.length){const w=PUZ[S.next].words.map(x=>x.t),four=w.slice(0,4),back=ready.find(t=>!four.some(x=>clash(x,t)));return{kind:'new',p:S.next,set:back?[...four,back]:w,back}}
+ if(S.next<PUZ.length){const w=PUZ[S.next].words.map(x=>x.t),fit=t=>w.filter(x=>!clash(x,t)),back=ready.find(t=>fit(t).length>3);return{kind:'new',p:S.next,set:back?[...fit(back).slice(0,4),back]:w,back}} // "cup" takes the place of "up", which hides inside it
  // all 100 done: missed words first, then red ones, then any others
  const set=[];for(const t of[...ready,...S.due.map(d=>d.t),...mix(Object.keys(S.words).filter(t=>S.words[t]===1)),...mix(Object.keys(WORD))])if(set.length<5&&!set.some(x=>clash(x,t)))set.push(t);return{kind:'mix',p:-1,set}};
 const learned=t=>{S.words[t]=2;S.due=S.due.filter(d=>d.t!==t)};
@@ -259,7 +259,7 @@ const close=(a,b)=>{let n=(a[0]===b[0]?3:0)+(last(a)===last(b)?2:0)-Math.abs(a.l
 const others=(w,n)=>{const pool=(w.pic?PICS:PLAIN.filter(x=>x.world<=Math.max(1,w.world))).filter(x=>x.t!==w.t&&!alike(x.t,w.t)).map(x=>[close(w.t,x.t)+Math.random(),x]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
  const o=[pool.splice(Math.random()*2|0,1)[0]];for(const x of mix(pool.slice(0,5)).concat(pool.slice(5)))if(o.length<n&&!o.some(y=>alike(x.t,y.t)))o.push(x);return o};
 // One pick only. A wrong one earns no star: the voice reads the word, the right card lights up, and the game moves on. review: asked from the My words page.
-const ask=(w,review)=>{busy=true;const pic=!!w.pic,mute=!canTalk(),cards=mix([w,...others(w,w.world<5?2:3)]);let open=false;
+const ask=(w,review)=>{busy=true;const pic=!!w.pic,mute=!canTalk(),cards=mix([w,...others(w,S.next<50?2:3)]);let open=false;
  $('q').textContent=pic?'Read the word.':mute?'Read the word. Then find it.':'Listen. Which word do you hear?';$('say').className=long(w.t);
  $('say').innerHTML=pic||mute?`<span>${w.t}</span>`:'<button class="key" id="hear" aria-label="Hear the word again"><svg viewBox="0 0 40 40"><path d="M5 15v10h7l9 8V7l-9 8zM27 14q5 6 0 12M32 9q9 11 0 22"/></svg></button>';if($('hear'))$('hear').onclick=()=>open&&talk(w.t);
  $('two').innerHTML='';$('two').className='n'+cards.length;for(const x of cards){const b=document.createElement('button');b.className='card back'+(pic?'':long(x.t));b.dataset.w=x.t;b.disabled=true;b.setAttribute('aria-label',pic?'Picture of '+x.t:x.t);b.innerHTML=pic?`<i>${x.pic}</i>`:`<span>${x.t}</span>`;
