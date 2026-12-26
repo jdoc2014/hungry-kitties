@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Hungry Kitties</title>
-<meta name="claude:search" content="A touch puzzle game for young children. Slide rounded colored blocks around a 6 by 6 board and push each one into the cat of the same color, which meows. 100 levels, with heavy rocks in the way, a hint button that lights up when a player is stuck, a pause menu, fireworks for each solved puzzle, no timer, no lives and no ads. Bright cartoon cats on a teal background; a sliding block puzzle like the traffic jam game.">
+<meta name="claude:search" content="A touch puzzle game for young children. Slide rounded colored blocks around a 6 by 6 board and push each one into the cat of the same color, which meows. 100 levels unlocked in order, with heavy rocks in the way, a hint button that lights up when a player is stuck, a pause menu, fireworks for each solved puzzle, no timer, no lives and no ads. Bright cartoon cats on a teal background; a sliding block puzzle like the traffic jam game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hungry Kitties"><meta name="theme-color" content="#86dcdc">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -42,7 +42,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:16px}h1{font-size:34px;line-height:1.05;margin:0}
 #menu .top{position:sticky;top:-22px;z-index:1;background:#fff3e2;margin:-22px -4px 8px;padding:18px 4px 12px}#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;width:min(78vw,730px)}
 .acts{display:grid;gap:14px;margin-top:18px;width:min(76vw,400px)}.acts button{min-height:66px;border-radius:28px;background:#fff;font-size:24px;padding:10px 20px;box-shadow:0 5px 0 #dcc3a2}.acts .main{background:#ff7fb0;color:#fff;font-size:30px;min-height:80px;box-shadow:0 6px 0 #c93f78}.acts button:active{transform:translateY(3px)}
-#note{margin:0 0 14px;text-align:left}#list h2{grid-column:1/-1;margin:10px 0 0;font-size:24px;text-align:left}#list .up{box-shadow:0 0 0 5px #ff7fb0}
+#note{margin:0 0 14px;text-align:left}#list .locked{background:#dcd9d6;color:#8a8590;font-size:19px;cursor:default;display:flex;align-items:center;justify-content:center;gap:3px}#list .locked svg{width:18px;height:18px}#list .up{box-shadow:0 0 0 5px #ff7fb0}
 #list button{height:60px;border-radius:20px;background:#f7e3cb;font-size:25px;padding:0}#list .done{background:#6fce4f;color:#173d0b}#list .now{box-shadow:0 0 0 5px #8a63c9}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}#hint.rest::before{animation-duration:10s!important}}
 </style></head><body>
@@ -53,7 +53,7 @@ button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 </div>
 <div class="over" id="win" role="dialog" aria-labelledby="cheer" hidden><canvas id="sky" aria-hidden="true"></canvas><div id="sign"><div id="crew" class="joy" aria-hidden="true"></div><div class="plate"><h2 id="cheer">You did it!</h2><p id="which"></p></div><button id="next" class="wait">Next</button></div></div>
 <div class="over" id="pause" role="dialog" aria-labelledby="ph" hidden><div class="card"><h1 id="ph">Paused</h1><div class="acts"><button id="go" class="main">Keep playing</button><button id="redo">Start this puzzle over</button><button id="choose">Play another puzzle</button><button id="first">Go back to puzzle 1</button></div></div></div>
-<div class="over" id="menu" hidden><div class="card"><div class="top"><h1>Pick a puzzle</h1><button class="key" id="close" aria-label="Close"><svg viewBox="0 0 40 40"><path d="M9 9l22 22M31 9L9 31"/></svg></button></div><p id="note">Green ones are solved. Tap any puzzle to play it, even one you already beat.</p><div id="list"></div></div></div>
+<div class="over" id="menu" hidden><div class="card"><div class="top"><h1>Pick a puzzle</h1><button class="key" id="close" aria-label="Close"><svg viewBox="0 0 40 40"><path d="M9 9l22 22M31 9L9 31"/></svg></button></div><p id="note">Green ones are solved, and you can play them again. Solve each puzzle to unlock the next one.</p><div id="list"></div></div></div>
 <script>
 {
 // Each level: 36 squares (6 rows of 6) or 49 (7 rows of 7) (. empty, # wall, a-g cat, 0-9 block number) and the color letter of each block.
@@ -270,7 +270,7 @@ const cheer=()=>{for(const e of document.querySelectorAll('.pal')){const b=e.que
 const sparks=(x,y,k)=>{let s='';for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=`<circle class="spark" cx="${x}" cy="${y}" r="${i%2?13:20}" fill="${COL[k][i%2?3:1]}" style="--x:${Math.cos(a)*130}px;--y:${Math.sin(a)*130}px;transform-box:fill-box;transform-origin:center"/>`}const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=s;$('fx').append(g);setTimeout(()=>g.remove(),750)};
 const SAY=['You did it!','Purr-fect!','Hooray!','Meow-velous!','Pawsome!'];
 // last meow, then dusk + fireworks + sign, then the Next button; every tenth puzzle gets a bigger show
-const finish=()=>{won=true;if(!S.done.includes(S.lv))S.done.push(S.lv);save();const lv=S.lv,on=()=>S.lv===lv&&won;timer=setTimeout(()=>{if(!on())return;bd.classList.add('dance');cheer();$('cheer').textContent=SAY[lv%SAY.length];$('which').textContent=lv===LEVELS.length-1?`Congratulations! You solved all ${LEVELS.length}!`:LEVELS[lv+1][0].length>LEVELS[lv][0].length?'Congratulations! Bigger boards are next!':`Congratulations! Puzzle ${lv+1} complete`;$('crew').innerHTML=Object.keys(L.cats).slice(0,3).map(k=>`<svg viewBox="-82 -100 164 140">${face(k)}</svg>`).join('');$('next').classList.add('wait');$('win').hidden=false;play('tune',1);fireworks((lv+1)%10?12:22);timer=setTimeout(()=>{if(on())$('next').classList.remove('wait')},1700)},650)};
+let fresh=false;const finish=()=>{won=true;fresh=!S.done.includes(S.lv);if(fresh)S.done.push(S.lv);save();const lv=S.lv,on=()=>S.lv===lv&&won;timer=setTimeout(()=>{if(!on())return;bd.classList.add('dance');cheer();$('cheer').textContent=SAY[lv%SAY.length];$('which').textContent=lv===LEVELS.length-1?`Congratulations! You solved all ${LEVELS.length}!`:LEVELS[lv+1][0].length>LEVELS[lv][0].length?'Congratulations! Bigger boards are next!':`Congratulations! Puzzle ${lv+1} complete`;$('crew').innerHTML=Object.keys(L.cats).slice(0,3).map(k=>`<svg viewBox="-82 -100 164 140">${face(k)}</svg>`).join('');$('next').classList.add('wait');$('win').hidden=false;play('tune',1);fireworks((lv+1)%10?12:22);timer=setTimeout(()=>{if(on())$('next').classList.remove('wait')},1700)},650)};
 const match=i=>{const k=L.bl[i].k,z=L.cats[k];S.pos[i]=-1;for(const[id,d]of drags)if(d.i===i)drags.delete(id);$('b'+i).classList.remove('on','tip');{const e=$('b'+i);e.style.setProperty('--cx',z%N*100+50-view[i].x+'px');e.style.setProperty('--cy',(z/N|0)*100+50-view[i].y+'px');e.classList.add('gone')}setTimeout(()=>{if(S.pos[i]<0)$('b'+i)?.remove()},340);
  calm();joy(k);const lv=S.lv;if(L.bl.some((b,j)=>b.k===k&&S.pos[j]>=0))setTimeout(()=>{if(S.lv===lv&&L.bl.some((b,j)=>b.k===k&&S.pos[j]>=0))$('cat-'+k)?.classList.remove('joy')},1100);
  sparks(z%N*100+50,(z/N|0)*100+50,k);cheer();meow(k);save();if(S.pos.every(p=>p<0))finish()};
@@ -297,13 +297,17 @@ bd.addEventListener('pointerup',drop);bd.addEventListener('pointercancel',drop);
 bd.addEventListener('keydown',e=>{const m={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[e.key],g=e.target.closest('.b');if(!m||!g||won)return;e.preventDefault();const i=+g.id.slice(1);if(S.pos[i]<0||view[i].hit)return;const f=flood(L,i,S.pos[i],grid(L,S.pos,i),1).q;if(f.includes(S.pos[i]+m))walk(i,[S.pos[i]+m])});
 for(const t of['gesturestart','dblclick','contextmenu'])document.addEventListener(t,e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.card'))e.preventDefault()},{passive:false});
-const list=()=>{const up=LEVELS.findIndex((_,i)=>!S.done.includes(i));$('list').innerHTML=LEVELS.map(([g],i)=>(i&&g.length!==LEVELS[i-1][0].length?'<h2>Bigger boards</h2>':'')+`<button data-i="${i}" class="${S.done.includes(i)?'done':''} ${i===S.lv?'now':i===up?'up':''}" aria-label="Puzzle ${i+1}${S.done.includes(i)?', solved':''}">${i+1}</button>`).join('')};
+// puzzles open in order: every solved one, plus the first one not solved yet
+const upNext=()=>{const i=LEVELS.findIndex((_,i)=>!S.done.includes(i));return i<0?LEVELS.length:i},canPlay=i=>i>=0&&i<LEVELS.length&&(i<=upNext()||S.done.includes(i));
+const LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="11" rx="3" fill="currentColor"/></svg>';
+const list=()=>{const up=upNext();$('list').innerHTML=LEVELS.map((_,i)=>{const d=S.done.includes(i),ok=canPlay(i);return `<button data-i="${i}" ${ok?'':'disabled'} class="${d?'done':ok?'':'locked'} ${i===S.lv?'now':i===up?'up':''}" aria-label="Puzzle ${i+1}${d?', solved':ok?'':', locked'}">${i+1}${ok?'':LOCK}</button>`}).join('')};
 const openList=()=>{list();$('pause').hidden=true;$('menu').hidden=false;$('list').querySelector('.now')?.scrollIntoView({block:'center'});$('close').focus({preventScroll:true})};
 $('stop').onclick=()=>{$('pause').hidden=false;$('go').focus({preventScroll:true})};$('go').onclick=()=>$('pause').hidden=true;$('pause').onclick=e=>{if(e.target===$('pause'))$('pause').hidden=true};
 $('redo').onclick=()=>{$('pause').hidden=true;load(S.lv)};$('choose').onclick=openList;$('first').onclick=()=>{$('pause').hidden=true;load(0)};
 $('pick').onclick=openList;$('close').onclick=()=>$('menu').hidden=true;$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').hidden=true};
-$('list').onclick=e=>{const b=e.target.closest('button');if(b){wake();$('menu').hidden=true;load(+b.dataset.i)}};
-$('again').onclick=()=>load(S.lv);$('next').onclick=()=>load((S.lv+1)%LEVELS.length);
+$('list').onclick=e=>{const b=e.target.closest('button');if(b&&canPlay(+b.dataset.i)){wake();$('menu').hidden=true;load(+b.dataset.i)}};
+$('again').onclick=()=>load(S.lv);// after a new win go to the next unsolved puzzle; after a replay just go to the following one if it is open
+$('next').onclick=()=>{const n=S.lv+1;load(!fresh&&canPlay(n)?n:upNext()%LEVELS.length)};
 // the hint button lights up after 15 seconds or 12 slides without feeding a cat; pausing stops the clock
 const STUCK={secs:15,slides:12};let idle=0,slides=0,resting=false;const calm=()=>{idle=slides=0;$('hint').classList.remove('lit')},nudge=()=>{if(!won&&!resting&&(idle>=STUCK.secs||slides>=STUCK.slides))$('hint').classList.add('lit')};
 setInterval(()=>{if(won||document.hidden||!$('menu').hidden||!$('pause').hidden)return;idle++;nudge()},1000);
@@ -315,9 +319,9 @@ const mute=()=>{$('snd').setAttribute('aria-pressed',!S.mute);document.querySele
 $('snd').onclick=()=>{S.mute=!S.mute;mute();save();if(!S.mute)meow()};
 const start=d=>{let s=d&&d.pos?d:null;if(!s)try{s=JSON.parse(localStorage.getItem(KEY))}catch(e){}// versions 4 and 5 had other puzzles under the same numbers: she keeps her number and solved marks, on a fresh board
  if(s&&(s.v===4||s.v===5))s={...s,v:6,pos:null};
- if(s&&s.v!==6)S.mute=!!s.mute;else if(s&&LEVELS[s.lv])S={v:6,lv:s.lv,pos:s.pos,done:Array.isArray(s.done)?s.done:[],mute:!!s.mute};mute();$('pal1').innerHTML=pal('tux');$('pal2').innerHTML=pal('sia');load(S.lv,S.pos)};
+ if(s&&s.v!==6)S.mute=!!s.mute;else if(s&&LEVELS[s.lv])S={v:6,lv:s.lv,pos:s.pos,done:Array.isArray(s.done)?s.done:[],mute:!!s.mute};mute();$('pal1').innerHTML=pal('tux');$('pal2').innerHTML=pal('sia');if(!canPlay(S.lv)){S.lv=upNext()%LEVELS.length;S.pos=null}load(S.lv,S.pos)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
-window.catGame={LEVELS,MEOW,BANK,soundsReady,walk,route,audio:()=>({ac,master}),size:()=>N,parse,advise,inCat,flood,grid,meowTo,fwBus,whistleTo,boomTo,state:()=>S};
+window.catGame={LEVELS,load,canPlay,MEOW,BANK,soundsReady,walk,route,audio:()=>({ac,master}),size:()=>N,parse,advise,inCat,flood,grid,meowTo,fwBus,whistleTo,boomTo,state:()=>S};
 if(location.protocol.startsWith('http')&&'serviceWorker'in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>
