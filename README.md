@@ -21,6 +21,9 @@ Cat meowing x5 by peridactyloptrix (214759), MAD CAT ! by temawas (133047). `too
 
 `words/` is a second game: a themed word search for early readers, in a world of rainbows, unicorns and fairies. It opens at `words/` under the same web address.
 
-- 20 levels, 5 words a puzzle, drawn from a list of 5 to 10 for each level, so replays bring other words. Words only run left to right or top to bottom.
-- After finding a word, the child reads it and taps the matching picture. Sight words with no picture are checked by ear instead: the device says the word and the child taps it. Right first time earns 10 points and a star. There is only one pick: a wrong one earns nothing and puts the word back in the puzzle, and then it is worth 5. After two misses the voice reads the word. There is no hint button, on purpose.
-- `LEVELS` in `words/index.html` holds the themes and words; a word followed by an emoji has a picture. Puzzles are made fresh each time. `tools/words.cjs` tests the game.
+- 20 levels, 5 words a puzzle, drawn from a list for each level, so replays bring other words. Words only run left to right or top to bottom.
+- After finding a word, the child reads it and picks its picture: three choices, four from level 11. Sight words with no picture are said aloud and picked from written words.
+- One pick only. Right first time earns a star. A wrong one earns none, the voice reads the word, and the word goes back in the puzzle; it also comes back in a later one until it is read first time. There is no hint button, on purpose.
+- Stars are spent in the star store (`ITEMS`): pictures, moving things for the background, outfits and new friends.
+- `LEVELS` in `words/index.html` holds the themes and words; a word followed by an emoji has a picture. `tools/words.cjs` tests the game.
+- `words/voice.js` is the recorded reading voice. After adding words, make it again with `tools/voice.py`. It was made with Kokoro (Apache 2.0, voice af_sarah, `kokoro-int8-en-v0_19` from the sherpa-onnx releases, with `sherpa-onnx==1.12.26`) and each clip was checked with Whisper.
