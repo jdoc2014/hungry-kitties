@@ -32,8 +32,9 @@ def work(job):
     out={}
     for w in job:
         if w[0]=='_':c,r=gen(SAY[w],.92);out[w]=(c,r,hear(np.concatenate([Z(r,.3),c,Z(r,.5)]),r),True);continue
+        spell={'read':'reed'}.get(w,w) # said the way a child is asked to read it
         good=lambda h:last(h)==w or last(h) in SAME.get(w,'').split()
-        for text,sp in[(f'This word says {w}.',.85),(f'This word says: {w}.',.8),(f'This word says "{w}".',.9)]:
+        for text,sp in[(f'This word says {spell}.',.85),(f'This word says: {spell}.',.8),(f'This word says "{spell}".',.9)]:
             c,r=gen(text,sp);h=hear(np.concatenate([Z(r,.3),c,Z(r,.5)]),r);out['s_'+w]=(c,r,h,good(h))
             if good(h):break
         for text,sp in[(f'Can you read this word? {w.capitalize()}.',.85),(f'What does it say? {w.capitalize()}.',.85),(f'Can you read this word? {w.capitalize()}!',.8),(f'What is this word? {w}.',.9)]:
