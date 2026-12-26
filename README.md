@@ -16,3 +16,11 @@ On an iPad, open the game's web page in Safari, tap Share, then Add to Home Scre
 The meows are trimmed, pitch-shifted CC0 (public domain) recordings from Freesound, by way of the ESC-50 collection:
 Cat Wants Food by Oneirophile (120160), 02 Cat Miauing by aminut (177614), cat meow and cat meow II by tuberatanka (110011, 110010),
 Cat meowing x5 by peridactyloptrix (214759), MAD CAT ! by temawas (133047). `tools/meows.py` shows the exact cuts.
+
+## Word Hunt
+
+`words/` is a second game: a themed word search for early readers, in a world of rainbows, unicorns and fairies. It opens at `words/` under the same web address.
+
+- 20 levels, 5 to 10 words each. Words only run left to right or top to bottom.
+- After finding a word, the child reads it and taps the matching picture. Sight words with no picture are checked by ear instead: the device says the word and the child taps it. Right first time earns a star.
+- `LEVELS` in `words/index.html` holds the themes and words; a word followed by an emoji has a picture. Puzzles are made fresh each time. `tools/words.cjs` tests the game.
