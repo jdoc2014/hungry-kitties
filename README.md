@@ -19,11 +19,14 @@ Cat meowing x5 by peridactyloptrix (214759), MAD CAT ! by temawas (133047). `too
 
 ## Word Hunt
 
-`words/` is a second game: a themed word search for early readers, in a world of rainbows, unicorns and fairies. It opens at `words/` under the same web address.
+`words/` is a second game: a word search for early readers, in a world of rainbows, unicorns and fairies.
 
-- 20 levels, 5 words a puzzle, drawn from a list for each level, so replays bring other words. Words only run left to right or top to bottom.
-- After finding a word, the child reads it and picks its picture: three choices, four from level 11. Sight words with no picture are said aloud and picked from written words.
-- One pick only. Right first time earns a star. A wrong one earns none, the voice reads the word, and the word goes back in the puzzle; it also comes back in a later one until it is read first time. There is no hint button, on purpose.
-- Stars are spent in the star store (`ITEMS`): pictures, moving things for the background, outfits and new friends.
-- `LEVELS` in `words/index.html` holds the themes and words; a word followed by an emoji has a picture. `tools/words.cjs` tests the game.
-- `words/voice.js` is the recorded reading voice. After adding words, make it again with `tools/voice.py`. It was made with Kokoro (Apache 2.0, voice af_sarah, `kokoro-int8-en-v0_19` from the sherpa-onnx releases, with `sherpa-onnx==1.12.26`) and each clip was checked with Whisper.
+- 100 puzzles in ten worlds, 500 words, each used once, from "cat" to end-of-first-grade words such as "because". Puzzles come in order; there is no skipping and no hint button, on purpose.
+- Words run left to right or top to bottom and never share a letter.
+- After finding a word, the child reads it and picks its picture out of three, or four from world 6 on. Wrong choices look like the word on purpose (cat, cap, car). A word with no picture is said aloud and picked from written words.
+- One pick only. Right earns a star. Wrong earns none: the voice reads the word, the right card lights up and the game moves on. The word is back after two more puzzles (`WAIT`), in the fifth word's spot. With three or more misses the whole puzzle comes back after three more (`REDO`) instead.
+- My words lists every word met, 15 to a page: green for right, red for missed. Tapping one asks it again.
+- Stars buy things in the star store (`ITEMS`), and each finished world gives a prize.
+- Works on iPads from iOS 12. Keep newer JavaScript such as `?.` and newer CSS such as `clamp()` out of `words/index.html`, and pictures to Unicode 11 or older.
+- `words/words.js` holds the puzzles. `tools/words.cjs` tests the game and `tools/wordsold.cjs` imitates an old iPad.
+- `words/voice.js` is the recorded voice, made by `tools/voice.py` with Kokoro 1.0 (Apache 2.0, voice af_heart, `kokoro-multi-lang-v1_0` from the sherpa-onnx releases) and checked with Whisper. Record new words with `ONLY="word word"` and add the lines to the file. This voice says boy, toy, soil, noise, win, chick and peck poorly, so those are not used.
