@@ -30,3 +30,7 @@ Cat meowing x5 by peridactyloptrix (214759), MAD CAT ! by temawas (133047). `too
 - Works on iPads from iOS 12. Keep newer JavaScript such as `?.` and newer CSS such as `clamp()` out of `words/index.html`, and pictures to Unicode 11 or older.
 - `words/words.js` holds the puzzles. `tools/words.cjs` tests the game and `tools/wordsold.cjs` imitates an old iPad.
 - `words/voice.js` is the recorded voice, made by `tools/voice.py` with Kokoro 1.0 (Apache 2.0, voice af_heart, `kokoro-multi-lang-v1_0` from the sherpa-onnx releases) and checked with Whisper. Record new words with `ONLY="word word"` and add the lines to the file. This voice says boy, toy, soil, noise, win, chick and peck poorly, so those are not used.
+
+## Screen sizes
+
+Both games have one page for every device. Two rules at the end of each style block apply to phones only: upright with a width under 600, or on its side with a height under 500. Tablets never match them. `tools/phone.cjs` checks six kinds of phone and, given older copies of the pages, that no tablet layout moved.
