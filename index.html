@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Hungry Kitties</title>
-<meta name="claude:search" content="A touch puzzle game for young children. Slide colored blocks of fruit and vegetables around a 6 by 6 board, later 7 by 7, and push each one into the hungry cat of the same color, which gobbles them one by one and meows. 200 levels unlocked in order, with heavy rocks in the way, a hint button that lights up after 15 moves and outlines where a block goes, a pause menu, fireworks for each solved puzzle, no timer, no lives and no ads. Bright cartoon cats, with a new place every ten puzzles such as a beach, snow, space and a castle; a sliding block puzzle like the traffic jam game.">
+<meta name="claude:search" content="A touch puzzle game for young children. Slide colored blocks of fruit and vegetables around a 6 by 6 board, later 7 by 7, and push each one into the hungry cat of the same color, which gobbles them one by one and meows. 300 levels unlocked in order, with heavy rocks in the way, a hint button that is ready every 30 seconds and outlines where a block goes, a pause menu, fireworks for each solved puzzle, no timer, no lives and no ads. Bright cartoon cats, with a new place every ten puzzles such as a beach, snow, space and a castle; a sliding block puzzle like the traffic jam game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hungry Kitties"><meta name="theme-color" content="#86dcdc">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png">
@@ -10,7 +10,7 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 #scene{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;overflow:hidden}#life{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;overflow:hidden;pointer-events:none}.mv{position:absolute;left:0;top:0;width:2px;height:2px;will-change:transform,opacity}.mv svg{display:block;overflow:visible}@keyframes mv{0%{transform:var(--a);opacity:0}9%{opacity:1}88%{opacity:1}to{transform:var(--b);opacity:0}}
-.bob{animation:bob 1.3s infinite alternate ease-in-out}@keyframes bob{from{transform:translateY(-13px)}to{transform:translateY(13px)}}.sway{animation:sway 1.6s infinite alternate ease-in-out}@keyframes sway{from{transform:translateX(-15px)}to{transform:translateX(15px)}}.rock{animation:rock 1.8s infinite alternate ease-in-out}@keyframes rock{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}.flap{animation:flap .16s infinite alternate}@keyframes flap{to{transform:scaleX(.35)}}.wing{animation:wing .3s infinite alternate ease-in-out}@keyframes wing{to{transform:scaleY(-.45)}}.roll{animation:roll 1.5s infinite linear}@keyframes roll{to{transform:rotate(360deg)}}.hopping{animation:hopping .55s infinite alternate ease-out}@keyframes hopping{to{transform:translateY(-34px)}}@keyframes mvpeek{0%{transform:var(--a)}22%,76%{transform:var(--b)}to{transform:var(--a)}}.jog{animation:jog .19s infinite alternate ease-out}@keyframes jog{to{transform:translateY(-15px) rotate(3deg)}}.legs{animation:legs .19s infinite alternate ease-in-out;transform-origin:0 38px}.legs.two{animation-direction:alternate-reverse}@keyframes legs{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}.peek{animation:pk .5s infinite alternate ease-in-out}@keyframes pk{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}.tumble{animation:roll 7s infinite linear}.tail{animation:tl .22s infinite alternate ease-in-out;transform-origin:34px 0}@keyframes tl{from{transform:scaleX(1.05)}to{transform:scaleX(.6)}}.cape{animation:cp .2s infinite alternate ease-in-out;transform-origin:16px 0}@keyframes cp{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}.achoo{animation:ach .3s 3 alternate ease-in-out}@keyframes ach{to{transform:translateY(-6px) scale(1.04)}}.blink{animation:blink .5s infinite alternate steps(2)}@keyframes blink{to{opacity:.1}}.twk{animation:twk .5s infinite alternate ease-in-out}@keyframes twk{from{transform:scale(.3)}}
+.bob{animation:bob 1.3s infinite alternate ease-in-out}@keyframes bob{from{transform:translateY(-13px)}to{transform:translateY(13px)}}.sway{animation:sway 1.6s infinite alternate ease-in-out}@keyframes sway{from{transform:translateX(-15px)}to{transform:translateX(15px)}}.rock{animation:rock 1.8s infinite alternate ease-in-out}@keyframes rock{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}.flap{animation:flap .16s infinite alternate}@keyframes flap{to{transform:scaleX(.35)}}.wing{animation:wing .3s infinite alternate ease-in-out}@keyframes wing{to{transform:scaleY(-.45)}}.roll{animation:roll 1.5s infinite linear}@keyframes roll{to{transform:rotate(360deg)}}.hopping{animation:hopping .55s infinite alternate ease-out}@keyframes hopping{to{transform:translateY(-34px)}}@keyframes mvpeek{0%{transform:var(--a)}22%,76%{transform:var(--b)}to{transform:var(--a)}}.jog{animation:jog .19s infinite alternate ease-out}@keyframes jog{to{transform:translateY(-15px) rotate(3deg)}}.legs{animation:legs .19s infinite alternate ease-in-out;transform-origin:0 38px}.legs.two{animation-direction:alternate-reverse}@keyframes legs{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}.peek{animation:pk .5s infinite alternate ease-in-out}@keyframes pk{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}.tumble{animation:roll 7s infinite linear}.tail{animation:tl .22s infinite alternate ease-in-out;transform-origin:34px 0}@keyframes tl{from{transform:scaleX(1.05)}to{transform:scaleX(.6)}}.jig{animation:jig .16s infinite alternate}@keyframes jig{to{transform:translateY(-3px)}}.leap{animation:leap 2s infinite ease-in-out}@keyframes leap{0%,to{transform:translateY(40px) rotate(-30deg)}50%{transform:translateY(-70px) rotate(0)}}.cape{animation:cp .2s infinite alternate ease-in-out;transform-origin:16px 0}@keyframes cp{from{transform:rotate(-7deg)}to{transform:rotate(6deg)}}.achoo{animation:ach .3s 3 alternate ease-in-out}@keyframes ach{to{transform:translateY(-6px) scale(1.04)}}.blink{animation:blink .5s infinite alternate steps(2)}@keyframes blink{to{opacity:.1}}.twk{animation:twk .5s infinite alternate ease-in-out}@keyframes twk{from{transform:scale(.3)}}
 #scene svg{display:block}.fl{animation:fl 4.5s infinite alternate ease-in-out}@keyframes fl{to{transform:translateY(9px)}}
 body{background:var(--bg);color:var(--ink);font:700 18px/1.2 Fredoka,ui-rounded,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #app{height:100%;display:grid;gap:12px;padding:12px;place-items:center;grid-template:minmax(0,1fr)/minmax(84px,1fr) auto minmax(84px,1fr)}
@@ -24,14 +24,15 @@ button{font:inherit;color:var(--ink);border:0;cursor:pointer;touch-action:manipu
 .key:active{transform:translateY(4px);box-shadow:0 2px 0 var(--edge)}
 .key svg,#snd svg{display:block;margin:0 auto;width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 #pick{font-size:34px}
-.key.lit{background:#ffe680;box-shadow:0 6px 0 #dcb43a}.key.lit svg path{fill:#fff6b8}#hint{position:relative;overflow:hidden}#hint svg{position:relative}#hint.rest{color:#8d86a0}#hint.rest:active{transform:none;box-shadow:0 6px 0 var(--edge)}#hint.rest::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:#c3ced2;transform-origin:top;transform:scaleY(var(--left,1));transition:transform .9s linear}
+/* the hint bulb is a little faded until it is ready, then looks like any other button: no color, no bounce */
+#hint svg{opacity:.4;transition:opacity 2s}#hint.lit svg{opacity:1}
 
 button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 @media(orientation:portrait){#app{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}aside{height:auto;flex-direction:row;justify-content:center}aside>*+*,aside .pal{margin:0 0 0 14px}aside .pal{width:min(150px,max(76px,16vw))}#pill{flex-direction:row-reverse}#vol.open #pill{padding:0 18px 0 0}#bar{width:min(170px,max(96px,20vw));height:60px}#bar::before,#bar i{left:0;bottom:22px;height:16px;width:100%}#bar i{width:calc(17px + var(--v)*(100% - 34px))}#bar b{bottom:11px;left:calc(var(--v)*(100% - 38px))}#board{width:min(100vw - 24px,var(--h,100vh) - 380px);height:min(100vw - 24px,var(--h,100vh) - 380px)}}
 .b{cursor:grab}.b.on{cursor:grabbing}.b.on .lift{transform:translateY(-7px)}.lift{transition:transform .12s}
 .b.gone{pointer-events:none}.b.gone>path{opacity:0}.b.gone .shell{opacity:.45;transition:opacity .2s}.b.empty .shell{opacity:0;transition:opacity .25s}.fruit{transition:transform .09s ease-in}.fruit.bit{transform:scale(0)}.roam{transition:transform .14s ease-in-out}
 .b.tip .lift{animation:tip .7s infinite alternate ease-in-out}.ring{animation:ring .7s infinite alternate ease-in-out}@keyframes ring{from{opacity:.5}}@keyframes tip{to{transform:translateY(-12px)}}
-.happy{display:none}.joy .happy{display:inline}.joy .calm{display:none}.maw,.chew,.oh{display:none}.oops .oh{display:inline}.oops .calm,.oops .happy{display:none}.oops>g{animation:urp .32s ease-out}@keyframes urp{35%{transform:scale(1.2,.84)}70%{transform:scale(.9,1.12)}}.puff{animation:puff 1.1s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes puff{from{transform:scale(.2);opacity:.95}to{transform:translate(var(--x),-105px) scale(1.5);opacity:0}}.giggle>g{animation:gig .13s 6 alternate ease-in-out}@keyframes gig{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-5px)}}.open .maw,.munch .chew{display:inline}.open .calm,.munch .calm,.open .happy,.munch .happy{display:none}.munch>g{animation:munch .12s ease-out}@keyframes munch{40%{transform:scale(1.13,.86)}}
+.happy{display:none}.joy .happy{display:inline}.joy .calm{display:none}.maw,.chew,.oh,.nap,.zzz{display:none}.asleep .nap,.asleep .zzz{display:inline}.asleep .calm,.asleep .happy{display:none}.asleep>g>g{animation:breathe 1.6s infinite alternate ease-in-out}@keyframes breathe{to{transform:scale(.68,.61)}}.zzz text{animation:zz 1.8s infinite alternate ease-in-out}@keyframes zz{to{transform:translateY(-7px)}}.asleep.poked>g{animation:poke .1s 4 alternate}@keyframes poke{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}.unwrap{animation:unwrap .38s ease-in forwards;transform-box:fill-box;transform-origin:center}@keyframes unwrap{35%{transform:scale(1.09)}to{transform:scale(1.25);opacity:0}}.oops .oh{display:inline}.oops .calm,.oops .happy{display:none}.oops>g{animation:urp .32s ease-out}@keyframes urp{35%{transform:scale(1.2,.84)}70%{transform:scale(.9,1.12)}}.puff{animation:puff 1.1s ease-out forwards;transform-box:fill-box;transform-origin:center}@keyframes puff{from{transform:scale(.2);opacity:.95}to{transform:translate(var(--x),-105px) scale(1.5);opacity:0}}.giggle>g{animation:gig .13s 6 alternate ease-in-out}@keyframes gig{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-5px)}}.open .maw,.munch .chew{display:inline}.open .calm,.munch .calm,.open .happy,.munch .happy{display:none}.munch>g{animation:munch .12s ease-out}@keyframes munch{40%{transform:scale(1.13,.86)}}
 .hop{animation:hop .3s 3 alternate ease-out}@keyframes hop{to{transform:translateY(-22px)}}.pal .hop{animation-name:hop2}@keyframes hop2{to{transform:translateY(-12px)}}
 .dance .cat>g{animation:hop .34s infinite alternate ease-in-out}
 .spark{animation:sp .7s forwards ease-out}@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.2);opacity:0}}
@@ -287,7 +288,107 @@ const LEVELS=[["....f2##00.21.0...1....g1...##1.b...", "fbg"],
 [".44.33.c4.d.3f#22...##22.6.#..g.600.17775a.111b5.", "dgfbacgd"],
 [".a6.###2.6.d..22.000g.b..0..3333..45511h44e11..#c", "hbaegdc"],
 ["h....d#663330#561300.511.0..f444.22#.g422.#...a..", "afdghdf"],
-["#..44h##.d.4.#222.4.05c2.000563..1..63111..f3...g", "fdhgcfh"]];
+["#..44h##.d.4.#222.4.05c2.000563..1..63111..f3...g", "fdhgcfh"],
+["c..f2..555220..6g..0ha61440.#.1b.0##d3.77##.377.#", "bdhfgacb"],
+["..e#.f.g444.1..7722165.a.2165...26633..h0033b#..0", "ghfabehg"],
+["44#a5.g733351.7.d3511h.2.00...2..06.f...06...b#.e", "eabhgfdf"],
+["e..22.d...b277.111337f.1.3..55.644g5006h4.####.4.", "fhgedbeb"],
+["g66e3..6623300.22777.d2.c....44.55f4411b..###.###", "dcefbgbg"],
+[".a6655f111645.1..645233.0..2h0007.b....7..#.e.7c#", "fbeahcef"],
+[".00..h..a.66..3336444e..114c#211b.#22.....f77755.", "ehbfacch"],
+["..33.h..f3366.1...g441122544.#.2500.#e2.0a.#..d..", "fgaehda"],
+[".1c.55.#1..55#.11033.66600.f.e..h......444.#a22#.", "cfheahc"],
+["66660...f000e#...33.#..33.44#c55.h.#122...1112g..", "ghfecee"],
+["433.c..4433..e645555.6..a..26.1..22h.1100d##...##", "haedccc"],
+[".#..f.5.#.1155.#c.153g....h3664022.644002..4..0.a", "ahgfcch"],
+["g4.3...04433a.0..32.#h6.d2..#6.12...61125...1.c55", "dhagcha"],
+[".d5..#..5522h40522.440.133...11633.b.16e...#....c", "hebdceb"],
+["##.3..e0.f3.550..31150h..1b...661..222c....444.##", "cfbehbe"],
+[".5....ad55b.44..1.000#.1260#...26c.33336..g..h...", "bagcdhh"],
+["b.#.c....g466e22.4.6..20033..253311d.55511....#..", "dbegcdd"],
+[".655#f..655#33b61233.46120.h4..200..g#20....#..c.", "bhgcfgg"],
+["255###.2..e...b.00.3.4400.3g4.f.336c...116.###1h.", "gfcehbc"],
+[".c22066.522066.5.e.33444.33.4d.11.b#.11..##.h..g#", "edgcbhb"],
+["e##5##..#.5d#...a333b0002....f22.c...244.6111g..6", "bacgdfe"],
+["g5...##.55114a.f..14..22c1...33.00.336600.##.h..e", "ghacfea"],
+["#e46667.44..07a41h.0.551..0..3112.gd3..22233.c..#", "deaghchg"],
+[".55b66.005.36g.01.3..d011.a...1722..c4722..#477#h", "abgchdaa"],
+["#a22.f.#1...55#1c60....4600.g3460b#.3.77.#33.h77#", "cbghfafb"],
+["#7d...#777111..2.6..c.266a.3e200553..00553.h..g44", "dcgaheeh"],
+[".11..##f1..44a.1000..6e.....6.223h76.233.7##2g55b", "bgaehffe"],
+[".a6.44..06h....06655c#033..##g.71.##.271b#e.27...", "chgebabc"],
+["..b.0.fd7..0...7422a.#74.5..#g4.53h..4..36..11166", "abgfhdfa"],
+["e333.0..11500..1.50.g7.d56..74426b.c.426....#h#..", "cgedhbeh"],
+[".b...h#.66d21#.0.221#500021#5a.7.4#.337c4.e33..4f", "dachbfeb"],
+["##...##f44e....1.0.h.210036.210.36b22.g366c55..d.", "gdfchbe"],
+[".g...c.#04111##04...##022a.#.02666.b.56333..5f...", "agfbcac"],
+["....f.#..e.3331111.3ah52..44.522.g..0000..#..666b", "gbaehfg"],
+["e...00.1133..d.g5334.555.4446....c.6.222..6#..h#.", "dceghdh"],
+[".4..###445d..g.h5.11.....133a.00033666622c###f22.", "gchfdac"],
+[".222.5g.f.2555#66.000e66..0#.14.3d#.14433#.1h4...", "gfehdhg"],
+["0002.#.0.22.g..b.6655..66.3h.4.113.d4.133..#..e..", "gebdheh"],
+["###.c....a..11.53.11.55333...6622h..000044d..e###", "ahcdehh"],
+[".2g554#2255.4..2.0..b..0031.c.6331...63d1.#h6..1e", "hgdcebg"],
+[".20000.22.3..#...3.5#g.1345c..1b45..11.466.f..h.6", "bhgcfhg"],
+["0#...g.0.b22.#.3322.e.555...665111.#6.4a1..h.4.#.", "abhgega"],
+["..#.h..1d#0.2.111002c.333.2..3..665b4.f#55.4..#.a", "hcbfadh"],
+[".#..2h.33..222a..e...14..0661440066.4..0c.55b..#.", "abechhb"],
+[".244....2c..a.e2.330#66.330#66111.#.55b1.#h....d.", "bcadhea"],
+[".b.3.g....326600.222..0.d....4445#.c1..5#..11h.#a", "dbhagcc"],
+["11.....6322.h.6322...6...000.4d55.0c4..5b.#4.f5.#", "dhcbfhb"],
+["..b#3##55.333.5.00....001g44..6112h.c6.222##.#.a.", "gbchahh"],
+["d.44.e.114a222.33.66..b3.5c.##005##g7005...7.h...", "cghabedh"],
+["#b66h....17#.2f517.d25517.445..0044.g#0.e.33....#", "hbedfgee"],
+["b4.c..#.4..1d#.3301...3.016h.g00666#.5572.#55a72f", "agbcdhff"],
+[".5.111e65h.22.655.2c.6000.7.30.447a3..g....##..f.", "chagefgh"],
+["d0.g..h#0..11.#.2.11.#.22.c.#a447773344f66..b5566", "gbafhdch"],
+[".777d..b.0044#.00.44#.33.11g55c211.6222...6h...a.", "bcdghaah"],
+["5..#.e.5b.00.177220.1.226.f.33.66..33d.444c..#h..", "dfbheche"],
+["h444.c.66..100522210.52g110.5733..e.7.3a...d#.#..", "gcheadee"],
+[".6###.4b65.224..5033a.11003.d.1f0....77..c.g..h..", "dcafhbga"],
+["..c.###3555g4.3352.4....2.0#.h.210a6..210.6..f10.", "gchfahf"],
+["3.b.44.333.44hd.22.16.220.16#..00.##g.50.#.#55e#.", "bdehggg"],
+[".....##d1.h.6.1110.6c...0.2.3330225.f40.55##44e5.", "fedchce"],
+["#4...2bc4.h022.4100.2.41.6.##.166d.#..##33#e..55.", "cbdeheb"],
+["....#.#h...c.....022.4a.005.446605d33311##.e.11g#", "eadhgcg"],
+[".33..##3355...a45.2c..4112...4..00.e46660d##.h6..", "chaedca"],
+["66644..h1.22c..12255..335500.b#.e.0..##..0#....f.", "cehfbbc"],
+["..c.5d.b.3.55..33...f.e3222.1..064.11.064g.1#0#4.", "cedgfbb"],
+[".....d2c..h322.00.311660411.6..44.f6g55e..####...", "egcdfhd"],
+[".b.11.0..51..0e.5g63..256633222463....4....#d..#h", "hegdbhh"],
+["..#g#6.442226..e.23.b..1133....113.00555a.00.h5..", "ebaghbe"],
+["f..11.a..441...0..1c#d0.6...#36625h.3.225....b255", "abhdcfh"],
+[".44..d..44f...c...355#.1135#..112.h00.g2660...2a.", "facgdhd"],
+["..b.##.a2..33342.g.11420611h4206.##770555.f77.c..", "bcfaghaa"],
+[".#.h.#..#0..#.4d01e33442166..4222.g.77555..a77.c.", "hcagedac"],
+[".#g..c.77.3....b.333a.444111000.12.666552d6h.5f#.", "gbafdhca"],
+["550.77..e00.h.44.022#43366.b.33.a##c..11....d.1.f", "cfaehbdd"],
+[".b..a5.#022.55#0.11.4003.114..36.h4.g3677....f##d", "hagbdfab"],
+["2...g##2221..3...11.3e44h77700.6667.555f...c....b", "hbgcfege"],
+[".d....h666.e3..222.33.211177g55..a7#.0b44##.0...#", "dbagehbe"],
+["#f..55##.166c##.1166#222...e.g2..04..33.04.33a..h", "hgacfeg"],
+[".f50....55044.g.5033.#22033c#122...#1666h.#.6a...", "hacgfhg"],
+["..c.5h#222.55#444g..#.4011.#f00.1b..0.66...3333..", "hcgfbbc"],
+["6b###d.6222.33.4.55.e4455.114.0011..00..h..g###..", "hdebghh"],
+["..d0###22.0111h6.3333566..e.55644...c.44.a###.b..", "cheadba"],
+["..b2.##..222.hf.3366..33e6..511.044511.00c##a..0.", "efachbf"],
+["h..2b3.55.2233.5c.2.4.50..g4.00.111..0.66..d###..", "gcdhbgb"],
+["..1110.f..g10e3344.0.#33..0#...5555d..h.66....222", "gefhdgf"],
+[".422.#.3422.#.3511.g#h5.b.6.55..666..00..a..00c..", "gchbach"],
+["b##.##..1.e66..11..3h7c..g3.752000..520.4df.2444.", "dfhegbce"],
+["#44e2.#.4422.c.0002.6h.0...677.5b.6#g1533##.15.f#", "cbhegffb"],
+[".b2..h..22g777001.4....1.44c63e.#..63..#55.33a...", "ehagbcgc"],
+["#6h...##6..44##62240#.11220dg55333...5.3e....f...", "egfhdef"],
+["55.g6#.55.66#b.44.3#.h44.33..#e.3...#20011.#2..d.", "egbhdgd"],
+[".6.e0##h6000b....2.4..33224533..255..d111.##.1.f.", "dhfbebd"],
+["#.g.00.#..300.#f.3.5e..11154.22.14422b...4#..66d.", "dbgefbg"],
+["55.h..6f.11006.1100.g.2b444..2.333.c2.#.3....#.a.", "aghbfcc"],
+["#6g..b.#6.000..1.444f11333..222.e..d2.55.#...5.h#", "gebdhfh"],
+["..44#.a.4466..c...113...f213.00.222h0055d...#5...", "adchfcd"],
+[".0277b.c02d....0...1g#..1115#h64455#663.e#..63...", "dehcgbcc"],
+["a..2227..d.3.755533.#.h.3.g.#4411..44.06.eb0006..", "egbhdahd"],
+["7.h66.a7.4.00..442.##b4.2f..##33..d.e33.5..11.555", "fbhadebe"],
+["77.d.5..266#5.c26.#e433.f#.4.110..4.1100..h..0..b", "cefhdbeh"]];
 let N=6,SIDE=600; // squares per side; set by parse() from the level: 6, or 7 after puzzle 100
 const $=i=>document.getElementById(i),KEY='cat-color-puzzle';
 // letter: [name, main, shade, light]
@@ -319,15 +420,20 @@ const face=(k,ear)=>{const[,a,d]=COL[k]||COAT[k];ear=ear||a;return `<path d="M-6
 <g class="happy"><path d="M-44-18Q-31-36-18-18M18-18Q31-36 44-18" stroke="#3a2340" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M-15 6Q0 0 15 6Q13 28 0 28T-15 6Z" fill="#8c2f4b"/><ellipse cy="22" rx="8" ry="5" fill="#ff8fa6"/></g>
 <g class="maw"><ellipse cx="-31" cy="-26" rx="13" ry="16" fill="#3a2340"/><ellipse cx="31" cy="-26" rx="13" ry="16" fill="#3a2340"/><circle cx="-27" cy="-32" r="5.5" fill="#fff"/><circle cx="35" cy="-32" r="5.5" fill="#fff"/><ellipse cy="13" rx="29" ry="25" fill="#7a2440"/><ellipse cy="27" rx="17" ry="9" fill="#ff8fa6"/><path d="M-16-7L-11 2L-6-9ZM16-7L11 2L6-9Z" fill="#fff"/></g><g class="chew"><path d="M-44-22Q-31-10-18-22M18-22Q31-10 44-22" stroke="#3a2340" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="-50" cy="8" rx="22" ry="18" fill="${a}"/><ellipse cx="50" cy="8" rx="22" ry="18" fill="${a}"/><path d="M-12 14Q-6 8 0 14Q6 20 12 14" stroke="#3a2340" stroke-width="5" fill="none" stroke-linecap="round"/></g>
 <g class="oh"><circle cx="-31" cy="-24" r="19" fill="#fff"/><circle cx="31" cy="-24" r="19" fill="#fff"/><circle cx="-31" cy="-24" r="8" fill="#3a2340"/><circle cx="31" cy="-24" r="8" fill="#3a2340"/><ellipse cy="15" rx="9" ry="11" fill="#7a2440"/></g>
+<g class="nap"><path d="M-45-20Q-31-6-17-20M17-20Q31-6 45-20" stroke="#3a2340" stroke-width="6.5" fill="none" stroke-linecap="round"/><ellipse cy="13" rx="7" ry="5" fill="#7a2440"/></g>
 <g class="calm"><ellipse cx="-31" cy="-20" rx="14" ry="17" fill="#3a2340"/><ellipse cx="31" cy="-20" rx="14" ry="17" fill="#3a2340"/><circle cx="-26" cy="-27" r="6" fill="#fff"/><circle cx="36" cy="-27" r="6" fill="#fff"/><path d="M-13 9Q-6 18 0 9Q6 18 13 9" stroke="#3a2340" stroke-width="4.5" fill="none" stroke-linecap="round"/></g><path d="M-7-4H7L0 4Z" fill="#ef6f8e" stroke="#ef6f8e" stroke-width="3" stroke-linejoin="round"/><ellipse cx="-52" cy="2" rx="11" ry="7" fill="#ff6f8e" opacity=".4"/><ellipse cx="52" cy="2" rx="11" ry="7" fill="#ff6f8e" opacity=".4"/>`};
 const pal=(k,wear)=>{const[,a,d,l]=COAT[k];return `<ellipse cy="90" rx="78" ry="12" fill="#2b6f7a" opacity=".25"/><g class="body"><path d="M44 66C96 74 98 22 78 14" fill="none" stroke="${d}" stroke-width="19" stroke-linecap="round"/><path d="M-54 84C-62 30-34 6 0 6S62 30 54 84Q0 96-54 84Z" fill="${a}"/><ellipse cy="62" rx="31" ry="26" fill="#fff6ea"/>${face(k,k==='sia'?d:a)}${WEAR[wear]}<ellipse cx="-25" cy="84" rx="19" ry="12" fill="${l}"/><ellipse cx="25" cy="84" rx="19" ry="12" fill="${l}"/></g>`};
 
 // ---- puzzle rules (no drawing) ----
-const parse=i=>{const[g,cs]=LEVELS[i];N=Math.sqrt(g.length);SIDE=N*100;const walls=[],cats={},bl=[...cs].map(k=>({k,abs:[]}));[...g].forEach((ch,p)=>{if(ch==='#')walls.push(p);else if(ch>='a')cats[ch]=p;else if(ch!=='.')bl[+ch].abs.push(p)});
+// From puzzle 201 a level can have two more parts: sleepy cats with the number of meals until they wake ("h2c1"),
+// and the numbers of the blocks that start out gift-wrapped ("13").
+const parse=i=>{const[g,cs,nap='',wrap='']=LEVELS[i],naps={};nap.replace(/(\w)(\d)/g,(_,k,n)=>{naps[k]=+n});N=Math.sqrt(g.length);SIDE=N*100;const walls=[],cats={},bl=[...cs].map(k=>({k,abs:[]}));[...g].forEach((ch,p)=>{if(ch==='#')walls.push(p);else if(ch>='a')cats[ch]=p;else if(ch!=='.')bl[+ch].abs.push(p)});
  const pos=bl.map(b=>{const r=Math.min(...b.abs.map(p=>p/N|0)),c=Math.min(...b.abs.map(p=>p%N));b.cells=b.abs.map(p=>[(p/N|0)-r,p%N-c]);b.h=Math.max(...b.cells.map(q=>q[0]))+1;b.w=Math.max(...b.cells.map(q=>q[1]))+1;return r*N+c});
- return{walls,cats,bl,pos}};
-// squares block ex cannot enter; its own cat is open, because sliding onto it is the goal
-const grid=(L,pos,ex)=>{const o=new Uint8Array(N*N);for(const p of L.walls)o[p]=1;for(const k in L.cats)o[L.cats[k]]=1;pos.forEach((p,i)=>{if(p>=0&&i!==ex)for(const[r,c]of L.bl[i].cells)o[p+r*N+c]=1});if(ex!==undefined)o[L.cats[L.bl[ex].k]]=0;return o};
+ return{walls,cats,bl,pos,naps,wrap:[...wrap].map(Number)}};
+// meals still to go before cat k wakes up; a sleeping cat is as solid as a rock
+const zs=(L,pos,k)=>Math.max(0,(L.naps[k]||0)-pos.filter(p=>p<0).length);
+// squares block ex cannot enter; its own cat is open once awake, because sliding onto it is the goal
+const grid=(L,pos,ex)=>{const o=new Uint8Array(N*N);for(const p of L.walls)o[p]=1;for(const k in L.cats)o[L.cats[k]]=1;pos.forEach((p,i)=>{if(p>=0&&i!==ex)for(const[r,c]of L.bl[i].cells)o[p+r*N+c]=1});if(ex!==undefined&&!zs(L,pos,L.bl[ex].k))o[L.cats[L.bl[ex].k]]=0;return o};
 const fits=(b,p,o)=>{for(const[r,c]of b.cells)if(o[p+r*N+c])return false;return true};
 const inCat=(L,i,p)=>L.bl[i].cells.some(([r,c])=>p+r*N+c===L.cats[L.bl[i].k]);
 // flood fill of where block i can slide; limit caps the path length
@@ -449,8 +555,67 @@ const LAND={hills:(W,H,f,n)=>pa(`M0 ${H*.6}Q${W*.2} ${H*.44} ${W*.5} ${H*.56}T${
  moon:(W,H,f,n)=>LAND.hills(W,H,f,n)+[[.05,.86,30],[.13,.95,20],[.9,.84,24],[.97,.94,34],[.5,.97,40]].map(([x,y,r])=>el(W*x,H*y,r,r*.4,'#8d86ba')+el(W*x,H*y+3,r*.85,r*.3,'#7a73a8')).join(''),
  reef:(W,H,f,n)=>pa(`M0 ${H*.55}Q${W*.08} ${H*.42} ${W*.17} ${H*.58}T${W*.5} ${H*.66}T${W*.84} ${H*.56}T${W} ${H*.48}V${H}H0Z`,f)+LAND.hills(W,H,'none',n),
  city:(W,H,f,n)=>{let s='';const w=Math.max(46,W*.052);for(let i=0;i*w<W;i++){const h=H*(.3+((i*37)%23)/80),x=i*w;s+=re(x,H*.78-h,w-5,h+H*.1,f,4);for(let r=0;r<h/34-1;r++)for(let c=0;c<2;c++)if((i*7+r*5+c*3)%4)s+=re(x+9+c*(w-5)/2.3,H*.78-h+14+r*32,9,13,(i+r+c)%3?'#ffd97a':'#7f8bd0',2)}return s+pa(`M0 ${H*.76}H${W}V${H}H0Z`,n)+li(`M10 ${H*.88}H${W}`,'#ffe27a',5,'stroke-dasharray="26 26"')}};
+// ---- puzzles 201 to 300 visit ten more places ----
+const balloon=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${li('M0 30Q-8 46 0 60T0 88','#fff',2.5)}${el(0,0,24,29,c)}${pa('M-6 34L0 26L6 34Z',c)}${el(-8,-11,5,8,'#fff','opacity=".6"')}</g>`;
+const pumpkin=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${li('M0-50Q-2-64 10-68','#4f8a4a',8)}${el(-20,-24,20,25,'#f08a2c')}${el(20,-24,20,25,'#f08a2c')}${el(0,-24,21,28,'#ffa245')}</g>`;
+const PLACES3=[
+{name:'the farm',sky:['#8fd8f7','#e9f8d8'],far:'#b6d96a',near:'#7cc256',land:'hills',key:'#5a9fc0',coat:['sia','tux'],wear:['straw','bandana'],
+ a:pa('M-62 2V-70L-40-108L0-130L40-108L62-70V2Z','#d9483c')+li('M-66-68L-42-110L0-133L42-110L66-68','#fff',8)+re(-26,-54,52,56,'#fff',3)+re(-20,-48,40,50,'#b03328',2)+li('M-20-48L20 0M20-48L-20 0','#fff',5)+re(-13,-98,26,22,'#fff',3)+re(-8,-93,16,13,'#7a2a22'),
+ b:ring(12,d=>pa('M-8-24L0-52L8-24Z','#ffc93c',`transform="translate(-26 -96) rotate(${d})"`))+li('M-26-60V0','#3f9a4c',7)+pa('M-26-26Q-58-46-60-18Q-40-8-26-20Z','#4fb067')+ci(-26,-96,21,'#8a5a34')+el(34,-22,34,24,'#e8c05a')+el(34,-22,22,15,'#f4d880')+el(34,-22,10,7,'#e0ae40'),
+ c:cloud(),d:sun()},
+{name:'the pumpkin patch',sky:['#ffbd7a','#fff0c9'],far:'#e39a4a',near:'#b9803f',land:'hills',key:'#c97f3d',coat:['ash','choc'],wear:['beanie','bow'],
+ a:li('M0 0V-70M0-50L-26-76M0-58L24-82','#7a5230',14)+ci(-32,-92,30,'#e8702c')+ci(30,-94,32,'#f0902f')+ci(0,-122,36,'#ffb03c')+ci(-12,-132,12,'#ffcb6b'),
+ b:pumpkin(-32,0,.95)+pumpkin(40,2,.75)+pumpkin(6,8,.62),
+ c:pa('M0-40L10-16L34-24L24 0L40 12L16 16L6 34H-6L-16 16L-40 12L-24 0L-34-24L-10-16Z','#e8602c')+li('M0 46V-20M0 14L-20 2M0 14L20 2','#b8431c',4),d:cloud('#fff6e6','#ffdcb0')},
+{name:'pirate bay',sky:['#7ad3ee','#fdf0c4'],far:'#2b9dbf',near:'#f2d08a',land:'sea',key:'#3a8fb0',coat:['tux','ash'],wear:['pirate','bandana'],
+ a:li('M0-40V-160','#7a4f2c',7)+pa('M6-150Q52-122 48-66H6Z','#fff8ea')+pa('M-6-138Q-42-112-42-66H-6Z','#ff7b6b')+pa('M0-160L30-170L0-182Z','#2b2f45')+pa('M-72-48H72Q62 2 34 4H-36Q-64 0-72-48Z','#a8683a')+li('M-66-34H67','#ffd35c',5)+[-34,0,34].map(x=>ci(x,-16,7,'#5f3818')).join(''),
+ b:pa('M-46-40Q-46-74 0-74Q46-74 46-40Z','#a8683a')+re(-48,-42,96,44,'#8a5128',6)+pa('M-40-42Q-22-66-6-48Q10-70 40-42Z','#ffd93b')+ci(-14,-54,6,'#ff5f8f')+ci(18,-54,6,'#5fc8f0')+re(-48,-44,96,8,'#ffc93c',2)+re(-9,-42,18,20,'#ffe27a',4)+ci(0,-33,4,'#7a4a20'),
+ c:sun(),d:li('M-46 4Q-26-20-4 2Q18-22 42-2','#fff',9)+li('M-20 40Q-8 26 4 39Q16 24 30 36','#fff',6)},
+{name:'dinosaur land',sky:['#b7e8c6','#fdf3c8'],far:'#79b77a',near:'#58a05e',land:'hills',key:'#4f9468',coat:['white','sia'],wear:['dino','safari'],
+ a:pa('M-76 2L-26-104H26L76 2Z','#8f6a5a')+pa('M-26-104H26L34-86Q20-72 12-90Q2-54-8-88Q-20-68-34-86Z','#ff7a3c')+el(0,-104,26,7,'#ffb03c')+ci(-8,-130,14,'#f3e9e2')+ci(12,-144,18,'#fffaf4')+ci(-6,-160,13,'#f3e9e2'),
+ b:li('M30-26Q62-20 74-46','#7fbf5a',16)+el(6,-34,42,27,'#7fbf5a')+li('M-22-44Q-44-80-38-116','#7fbf5a',21)+el(-48,-122,24,16,'#7fbf5a')+li('M-14-14V0M26-14V0','#69a848',17)+ci(-52,-127,4.5,'#222')+li('M-66-116Q-58-110-50-114','#3f6f2c',3)+[[-6,-46],[14,-38],[28,-50]].map(([x,y])=>ci(x,y,6,'#5f9a40')).join(''),
+ c:cloud(),d:sun('#fff0a8','#ffcf5c')},
+{name:'the toy room',sky:['#ffd9b8','#fff3df'],far:'#f7b7a0',near:'#8fc7ea',land:'rug',key:'#d98f6a',coat:['choc','white'],wear:['party','bow'],
+ a:[[-34,-50,'#ff6f6f','A'],[-34+52,-50,'#5fb8f0','B'],[-8,-100,'#ffd35c','C']].map(([x,y,c,t])=>re(x-25,y,50,50,c,8)+re(x-18,y+7,36,36,'#fff',5)+`<text x="${x}" y="${y+37}" text-anchor="middle" font-size="34" fill="${c}">${t}</text>`).join('')+star(-8,-116,17,'#ff8fc0'),
+ b:ci(-28,-122,14,'#b9804f')+ci(28,-122,14,'#b9804f')+el(0,-36,38,36,'#b9804f')+el(0,-32,22,22,'#ecd0a8')+ci(0,-96,34,'#c98f5c')+el(0,-86,15,11,'#ecd0a8')+ci(-13,-102,4.5,'#222')+ci(13,-102,4.5,'#222')+el(0,-91,5,4,'#222')+el(-34,-6,17,12,'#c98f5c')+el(34,-6,17,12,'#c98f5c')+pa('M0-62L-20-72V-52ZM0-62L20-72V-52Z','#ea4a5a'),
+ c:balloon(-18,-14,'#ff7fb0',.85)+balloon(20,-24,'#7fc4ff',.8),d:pa('M0-44L30-4L0 36L-30-4Z','#ffd35c')+pa('M0-44L30-4H0ZM0 36L-30-4H0Z','#ff7f6b')+li('M0 36Q12 50 0 62T4 84','#fff',4)},
+{name:'the fair',sky:['#5b3f9a','#ff9fb8'],far:'#7d58b5',near:'#4a3580',land:'hills',key:'#9a78d8',stars:1,coat:['white','tux'],wear:['clown','hat'],
+ a:pa('M-60-70L0-140L60-70Z','#ff5f6f')+pa('M-22-70L0-140L22-70Z','#fff')+pa('M-60-70H60L68 2H-68Z','#fff')+[-60,-14,32].map((x,i)=>pa(`M${x}-70H${x+28}L${x+(i-1)*5+31} 2H${x+(i-1)*5-3}Z`,'#ff5f6f')).join('')+pa('M-16 2Q-14-40 0-48Q14-40 16 2Z','#4a2f6b')+li('M0-140V-160','#ffd93b',4)+pa('M0-162L24-153L0-144Z','#ffd93b'),
+ b:li('M0-84L-30 0M0-84L30 0','#d9c8ff',8)+`<circle cy="-84" r="58" fill="none" stroke="#ffd93b" stroke-width="7"/>`+ring(8,d=>`<path d="M0-84V-142" stroke="#fff" stroke-width="3" transform="rotate(${d} 0 -84)"/>`)+[0,1,2,3,4,5,6,7].map(i=>{const t=i*Math.PI/4;return ci(58*Math.sin(t),-84-58*Math.cos(t),12,['#ff7fb0','#7fc4ff','#8df06c','#ffb067'][i%4])}).join('')+ci(0,-84,11,'#ff5f6f'),
+ c:balloon(-20,-6,'#ff7f7f',.85)+balloon(4,-26,'#ffd93b',.85)+balloon(26,-4,'#7fdc9a',.85),d:ci(0,0,34,'#fff3c4')+ci(-10,-8,6,'#f0dc98')+ci(12,8,8,'#f0dc98')+ci(8,-16,4,'#f0dc98')},
+{name:'the fairy forest',sky:['#3a3f86','#b58ae0'],far:'#4a6fa0',near:'#3b7f78',land:'hills',key:'#7f86d8',stars:1,coat:['sia','white'],wear:['flowers','princess'],
+ a:re(-28,-66,56,68,'#fff0dc',14)+pa('M-72-58Q-64-138 0-140Q64-138 72-58Q0-34-72-58Z','#e85a7a')+ci(-36,-84,10,'#fff')+ci(4,-112,12,'#fff')+ci(40,-80,9,'#fff')+pa('M-13 2V-22Q0-40 13-22V2Z','#8a5a3c')+ci(7,-10,2.5,'#ffd93b')+ci(-1,-48,7,'#ffe27a'),
+ b:[[-40,-62,'#8fe8ff'],[0,-96,'#ffb3e6'],[40,-54,'#fff0a0']].map(([x,y,c])=>li(`M${x} 0Q${x-8} ${y/2} ${x} ${y}`,'#5fc08a',6)+ci(x,y,26,c,'opacity=".25"')+pa(`M${x-17} ${y+4}Q${x-20} ${y-24} ${x} ${y-26}Q${x+20} ${y-24} ${x+17} ${y+4}L${x+9} ${y-4}L${x} ${y+6}L${x-9} ${y-4}Z`,c)).join(''),
+ c:ci(0,0,34,'#fff6cf')+ci(14,-8,29,'#565099'),d:star(-24,-14,20,'#fff6c4')+star(24,-20,13)+star(8,22,17,'#ffd6ef')},
+{name:'cloud kingdom',sky:['#8fc4ff','#ffe3f3'],far:'#e3ecff',near:'#ffffff',land:'clouds',key:'#7fa4e0',coat:['white','ash'],wear:['halo','crown'],
+ a:re(-46,-74,92,76,'#e6d9ff',6)+re(-60,-96,28,98,'#d3c0fb',5)+re(32,-96,28,98,'#d3c0fb',5)+pa('M-66-94L-46-134L-26-94ZM26-94L46-134L66-94ZM-26-72L0-122L26-72Z','#8fb4ff')+pa('M-14 2V-26Q0-44 14-26V2Z','#8a6fd0')+star(0,-126,13,'#ffd93b')+ci(-46,-62,6,'#fff')+ci(46,-62,6,'#fff')+ci(-50,0,18,'#fff')+ci(50,0,20,'#fff')+ci(-28,6,16,'#fff')+ci(28,6,16,'#fff'),
+ b:['#ff8f8f','#ffc36b','#fff08a','#8fe0a0','#8fc4ff'].map((k,i)=>li(`M${-60+i*9} 0A${60-i*9} ${76-i*9} 0 0 1 ${60-i*9} 0`,k,9.6)).join('')+[[-52,-2,18],[-32,0,14],[52,-2,18],[32,0,14]].map(([x,y,r])=>ci(x,y,r,'#fff')).join(''),
+ c:cloud('#fff','#dbe6ff'),d:sun('#fff3b0','#ffd35c')},
+{name:'the train station',sky:['#a9d8f0','#fff1d0'],far:'#a5c98a',near:'#83aa6c',land:'rails',key:'#6a94b0',coat:['tux','choc'],wear:['driver','glasses'],
+ a:re(-60,-66,120,68,'#e58a5f',4)+pa('M-74-62L-52-98H52L74-62Z','#5a7f9a')+re(-14,-38,28,40,'#7a4a30',4)+re(-48,-46,24,24,'#d6f2ff',3)+re(24,-46,24,24,'#d6f2ff',3)+ci(0,-108,18,'#fff')+`<circle cy="-108" r="18" fill="none" stroke="#5a7f9a" stroke-width="5"/>`+li('M0-108V-118M0-108L7-104','#333',3),
+ b:li('M0 0V-150','#6b7488',9)+re(-20,-150,40,66,'#3f4658',12)+ci(0,-132,12,'#ff6f6f')+ci(0,-103,12,'#7fe08a')+li('M-44-76L44-38M44-76L-44-38','#fff',13)+li('M-20-65.500L-6-59.500M20-48.500L6-54.500M20-65.500L6-59.500M-20-48.500L-6-54.500','#ea4a4a',13),
+ c:cloud(),d:sun()},
+{name:'the birthday party',sky:['#ffb3d6','#fff0c4'],far:'#c9a5f5',near:'#8fdcc8',land:'hills',key:'#d9709f',coat:['ash','sia'],wear:['party','party2'],
+ a:el(0,0,70,10,'#fff')+re(-58,-46,116,46,'#ff8fb6',10)+re(-40,-84,80,42,'#fff3d6',9)+re(-24,-114,48,34,'#8fd0ff',8)+pa('M-58-38Q-44-16-29-34Q-14-14 0-34Q14-14 29-34Q44-16 58-38V-46H-58Z','#fff')+pa('M-40-76Q-26-58-13-72Q0-56 13-72Q26-58 40-76V-84H-40Z','#ff8fb6')+[-13,0,13].map((x,i)=>re(x-3,-134,6,22,['#ffd93b','#ff5f8f','#8fdc7a'][i],2)+el(x,-141,4,7,'#ffa02c')).join(''),
+ b:re(-60,-52,62,54,'#7fb8ff',5)+re(-35,-52,12,54,'#fff')+re(8,-38,56,40,'#ffd35c',5)+re(30,-38,12,40,'#ff5f8f')+re(-34,-92,44,38,'#8fdc9a',5)+re(-17,-92,10,38,'#ea5a7a')+li('M-12-94Q-34-114-34-98T-12-94Q10-114 10-98T-12-94','#ea5a7a',6),
+ c:balloon(-22,-10,'#7fc4ff',.85)+balloon(2,-28,'#ff7fb0',.85)+balloon(26,-8,'#ffd93b',.85),d:li('M-60-20Q0 20 60-20','#fff',4)+[-44,-22,0,22,44].map((x,i)=>{const y=-Math.pow(x/60,2)*20;return pa(`M${x-10} ${y-1}H${x+10}L${x} ${y+24}Z`,['#ff5f8f','#ffd93b','#6fc7f2','#8fdc7a','#b58af0'][i])}).join('')}];
+Object.assign(LAND,{
+ rug:(W,H,f,n)=>[0,1,2,3,4,5,6,7,8].map(i=>re(W*i/9,0,W/18,H*.72,'#fff').replace('/>',' opacity=".35"/>')).join('')+re(0,H*.7,W,H*.3,'#d9a878')+re(0,H*.7,W,8,'#fff')+el(W*.5,H*.9,W*.56,H*.13,f)+el(W*.5,H*.9,W*.5,H*.1,n),
+ clouds:(W,H,f,n)=>{let s='';for(let i=0;i<=12;i++)s+=ci(W*i/12,H*(.7+(i*5%3)*.02),H*.1,f);for(let i=0;i<=10;i++)s+=ci(W*i/10,H*(.86+(i*7%3)*.02),H*.12,n);return s+re(0,H*.88,W,H*.12,n)},
+ rails:(W,H,f,n)=>{let s=LAND.hills(W,H,f,n);const y=H*(W>H?.83:.9);for(let x=8;x<W;x+=34)s+=re(x,y-6,12,26,'#8a6244',3);return s+re(0,y-2,W,6,'#c3cad6')+re(0,y+12,W,6,'#c3cad6')}});
+Object.assign(WEAR,{
+pirate:'<path d="M-76-58Q-72-84-46-96Q0-134 46-96Q72-84 76-58Q0-82-76-58Z" fill="#2b2f45" stroke="#ffd93b" stroke-width="5" stroke-linejoin="round"/><circle cy="-94" r="9" fill="#fff"/><path d="M-13-84L13-74M13-84L-13-74" stroke="#fff" stroke-width="5" stroke-linecap="round"/>',
+dino:'<path d="M-62-46Q-60-102 0-102Q60-102 62-46Q0-70-62-46Z" fill="#6fbf6a"/><path d="M-34-94L-28-116L-12-100L0-126L12-100L28-116L34-94Z" fill="#ff9a4c" stroke="#ff9a4c" stroke-width="4" stroke-linejoin="round"/><circle cx="-26" cy="-80" r="6" fill="#3f8f4a"/><circle cx="26" cy="-80" r="6" fill="#3f8f4a"/>',
+party:'<path d="M-32-66L0-144L32-66Q0-54-32-66Z" fill="#6fc7f2"/><path d="M-25-84L20-96M-16-108L10-118" stroke="#fff" stroke-width="7"/><circle cy="-146" r="12" fill="#ff5f8f"/>',
+party2:'<path d="M-32-66L0-144L32-66Q0-54-32-66Z" fill="#ff8fc0"/><circle cx="-8" cy="-82" r="6" fill="#ffd93b"/><circle cx="10" cy="-94" r="6" fill="#fff"/><circle cx="-2" cy="-112" r="5" fill="#8fdc7a"/><circle cy="-146" r="12" fill="#ffd93b"/>',
+clown:'<circle cx="-62" cy="-66" r="20" fill="#ff8f3c"/><circle cx="62" cy="-66" r="20" fill="#ff8f3c"/><circle cx="-44" cy="-88" r="18" fill="#ffb03c"/><circle cx="44" cy="-88" r="18" fill="#ffb03c"/><path d="M-20-78L0-122L20-78Q0-70-20-78Z" fill="#5fb8f0"/><circle cy="-124" r="9" fill="#ffd93b"/><circle cy="0" r="12" fill="#ff4a5a"/><circle cx="-4" cy="-4" r="3.500" fill="#fff"/>',
+hat:'<ellipse cy="-66" rx="62" ry="12" fill="#ea4a5a"/><path d="M-36-68V-124H36V-68Q0-58-36-68Z" fill="#ea4a5a"/><path d="M-36-84Q0-74 36-84V-70Q0-58-36-70Z" fill="#ffd93b"/><path d="M0 40L-26 28V54ZM0 40L26 28V54Z" fill="#ffd93b"/>',
+halo:'<ellipse cy="-112" rx="40" ry="11" fill="none" stroke="#ffd93b" stroke-width="9"/><path d="M-58 30Q-104 6-98 52Q-84 62-58 50ZM58 30Q104 6 98 52Q84 62 58 50Z" fill="#fff" stroke="#cfdcff" stroke-width="4" stroke-linejoin="round"/>',
+driver:'<path d="M-52-70Q-60-112 0-112Q60-112 52-70Z" fill="#3f6fb8"/><path d="M-30-108L-26-72M0-112V-72M30-108L26-72" stroke="#fff" stroke-width="5"/><path d="M-54-76H54V-62Q0-50-54-62Z" fill="#2b4f8a"/><path d="M-42-62Q0-40 42-62Q0-52-42-62Z" fill="#22304f" stroke="#22304f" stroke-width="5"/><path d="M-40 34Q0 52 40 34" stroke="#ea4a4a" stroke-width="13" stroke-linecap="round" fill="none"/>'});
 // after puzzle 100 the trip starts again, mirrored: scenery and cats trade sides
-const BACK=PLACES.map(p=>({...p,name:p.name+' again',a:p.b,b:p.a,c:p.d,d:p.c,coat:[p.coat[1],p.coat[0]],wear:[p.wear[1],p.wear[0]]})),TRIP=[...PLACES,...BACK],placeOf=i=>TRIP[(i/10|0)%TRIP.length];
+const BACK=PLACES.map(p=>({...p,name:p.name+' again',a:p.b,b:p.a,c:p.d,d:p.c,coat:[p.coat[1],p.coat[0]],wear:[p.wear[1],p.wear[0]]})),TRIP=[...PLACES,...BACK,...PLACES3],placeOf=i=>TRIP[(i/10|0)%TRIP.length],
+// which scenery show a puzzle has: the second trip shares the first one's
+ showOf=i=>{const t=(i/10|0)%TRIP.length;return t<20?t%10:t-10};
 const rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)}; // the same scatter every time
 // ---- something happens in the scenery every 10 to 15 seconds, to suit the place ----
 // Each mover is its own small picture that only slides, turns and fades, which stays light work for a tablet.
@@ -469,6 +634,21 @@ const LIFE=[
  ()=>{const y=innerHeight*(innerWidth>innerHeight?.8:.9);[[0,1],[1.8,.7]].forEach(([w,z])=>mover(`<g class="roll">${ci(0,0,31,'#c98d4a','opacity=".35"')+ring(6,d=>`<ellipse rx="31" ry="13" fill="none" stroke="${d%120?'#a8703a':'#8a5a2c'}" stroke-width="4" transform="rotate(${d/2})"/>`)}</g>`,{x:-60,X:innerWidth+60,y:y-20*z,t:8,wait:w,z,by:'hopping'}))},
  ()=>{const p=lane(.08,.16);mover(pa('M-46 0Q-44-13-24-13H34L48-34H58L54-4Q50 9 36 9H-28Q-44 9-46 0Z','#e8ecfa')+pa('M-6 2L22 30H34L22 2Z','#b9c2e4')+[-26,-12,2,16].map(x=>ci(x,-3,3.6,'#ffd97a')).join('')+`<g class="blink">${ci(-48,0,5,'#ff5f5f')}</g>`,{x:p.X,X:p.x,y:p.y,Y:p.y-20,t:12});for(let i=0;i<2;i++){const x=spot(),y=innerHeight*rr(.05,.2);mover(`<g transform="rotate(35)"><path d="M0-3L-100 0L0 3Z" fill="#fff6c4" opacity=".7"/>${star(0,0,11,'#fff')}</g>`,{x:x-90,y:y-60,X:x+130,Y:y+95,t:1.1,wait:3+i*2.5,ease:'ease-in'})}},
  ()=>{const p=lane(.24,.36);mover(li('M34 6Q66 18 72-6','#7fcf6a',11)+pa('M72-20L84-4L64-2Z','#ff8f5f')+el(6,2,36,21,'#7fcf6a')+el(2,10,25,11,'#f4f3b8')+`<g class="wing">${pa('M2-8Q2-52 44-54Q36-40 42-30Q30-28 30-12Q18-14 14-4Z','#ff9fc6')}</g>`+ci(-34,-14,21,'#7fcf6a')+el(-50,-8,13,10,'#96de80')+ci(-54,-11,1.8,'#2f6f2a')+ci(-37,-20,6,'#fff')+ci(-39,-20,3.4,'#222')+pa('M-30-33L-24-48L-18-31ZM-14-26L-4-38L-6-20Z','#ff8f5f')+li('M-56-2Q-48 4-40 0','#2f6f2a',2.5),{x:p.X+30,X:p.x-60,y:p.y,Y:p.y-30,t:11,by:'bob'});for(let i=0;i<20;i++){const x=spot(),y=innerHeight*rr(.12,.9);mover(`<g class="twk">${star(0,0,rr(9,18),pick(['#fff','#fff3a8','#ffd6ef']))}</g>`,{x,y,Y:y-50,t:rr(1.6,2.6),wait:rr(0,6)})}}];
+// the ten places of puzzles 201 to 300
+const wide=()=>innerWidth>innerHeight,ground=()=>innerHeight*(wide()?.8:.9),fall=(n,art)=>{for(let i=0;i<n;i++){const x=spot();mover(art(i),{x,y:-24,X:x+rr(-50,50),Y:innerHeight*.98,t:rr(5,8),wait:rr(0,3.5),r:rr(0,90),R:rr(200,460),by:'sway'})}},rise=(n,art)=>{for(let i=0;i<n;i++){const x=spot();mover(art(i),{x,y:innerHeight+50,X:x+rr(-40,40),Y:-110,t:rr(8,11),wait:i*.7,by:'sway'})}};
+const glow=(n,cs)=>{for(let i=0;i<n;i++){const x=spot(),y=innerHeight*rr(.2,.9),c=pick(cs);mover(ci(0,0,13,c,'opacity=".3"')+ci(0,0,5,c),{x,y,X:x+rr(-60,60),Y:y-rr(30,110),t:rr(4,7),wait:rr(0,3),by:'bob'})}};
+const PARTY=['#ff7fb0','#ffd93b','#7fc4ff','#8fdc7a','#c9a0ff'];
+LIFE.push(
+ ()=>{const y=ground();mover(re(-46,-46,34,30,'#d6f2ff',4)+li('M-46-16V-48H-10V-16','#d9483c',7)+re(-50,-22,84,26,'#ea5a4a',7)+li('M22-24V-46','#555',6)+`<g class="puffs">${ci(26,-58,8,'#fff')}${ci(36,-70,6,'#fff')}</g>`+ci(-28,4,22,'#3f4048')+ci(-28,4,10,'#ffd35c')+ci(22,12,14,'#3f4048')+ci(22,12,6,'#ffd35c'),{x:-80,X:innerWidth+80,y,t:13,by:'jig'});for(let i=0;i<3;i++)mover(ci(0,0,13,'#ffe05c')+ci(11,-12,9,'#ffe05c')+pa('M19-13L27-10L19-8Z','#ff8f3c')+ci(13,-14,1.8,'#222')+li('M-3 12V19M5 12V19','#ff8f3c',3),{x:-150-i*40,X:innerWidth+80,y:y+8,t:15,wait:.4,by:'hopping',z:.9})},
+ ()=>fall(16,()=>pa('M0-18L5-7L16-11L11 0L18 6L7 7L3 16H-3L-7 7L-18 6L-11 0L-16-11L-5-7Z',pick(['#e8602c','#ffb03c','#c9452c','#f08a2c']))),
+ ()=>{const y=innerHeight*(wide()?.6:.1);[0,1.1].forEach((w,i)=>{const k=pick([.12,.8])*innerWidth;mover(`<g class="leap">${pa('M-40 4Q-10-34 34-6L52-20L50 12Q34 6 26 6Q-6 22-40 4Z','#6fa8d8')+pa('M-34 6Q-6 16 22 7Q-8 24-34 6Z','#e6f2fb')+pa('M-4-18L10-36L14-12Z','#5a90c0')+ci(-26,-1,2.6,'#222')}</g>`,{x:k+80,X:k-70,y,t:2,wait:w+i,ease:'linear'})});const p=lane(.1,.2);for(let i=0;i<3;i++)mover(GULL,{...p,y:p.y+i*22,Y:p.y+i*22-40,t:9,wait:1+i*.5,z:.9,by:'bob'})},
+ ()=>{const p=lane(.1,.26);[[0,1,'#c98fd8'],[1.6,.7,'#e8a06b']].forEach(([w,z,c],i)=>mover(`<g class="wing">${pa('M-6-2Q-4-44 40-52Q30-24 18 0Z',c)}</g>`+el(0,2,26,9,c)+pa('M-20-4L-62 4L-22 8Z',c)+pa('M-20-6L6-22L-6-2Z','#ff9a5c')+ci(-26,0,2.6,'#222')+li('M24 4L42 10','#8a5a90',4),{x:p.X,X:p.x,y:p.y+i*46,Y:p.y+i*46-30,t:9,wait:w,z,by:'bob'}))},
+ ()=>{const y=ground();mover(re(-40,-22,72,26,'#ff6f6f',10)+re(-20,-42,36,24,'#ffd35c',9)+re(-13,-36,22,14,'#d6f2ff',4)+ci(-22,6,13,'#3f4048')+ci(16,6,13,'#3f4048')+ci(-22,6,5,'#fff')+ci(16,6,5,'#fff')+li('M34-14H44M44-20V-8','#ffd35c',5),{x:innerWidth+70,X:-70,y,t:7,by:'jig'});rise(5,i=>balloon(0,0,PARTY[i%5],.8))},
+ ()=>rise(9,i=>balloon(0,0,PARTY[i%5],rr(.7,1))),
+ ()=>{glow(20,['#fff3a0','#a8ffd0','#ffc9f0']);const p=lane(.2,.4);mover(FLY('#c9f0ff')+ci(0,-14,6,'#ffe0c8')+star(-34,8,8,'#fff6c4')+star(-50,14,6,'#fff6c4'),{...p,Y:p.y-50,t:9,z:1.1,by:'bob'})},
+ ()=>{const p=lane(.18,.36);mover(li('M-12 20L-18 40M6 20L4 42M22 18L30 38','#fff',7)+el(4,8,32,17,'#fff')+li('M34 2Q54 4 50 26','#ffb3e6',8)+pa('M-20 6Q-34-14-40-26L-20-34Q-8-16 2-2Z','#fff')+el(-38,-28,17,11,'#fff')+pa('M-34-36L-40-60L-26-38Z','#ffd93b')+li('M-22-36Q-10-26-8-6','#c9a0ff',8)+ci(-40,-30,2.8,'#222')+`<g class="wing">${pa('M0-2Q2-42 40-46Q34-14 20 0Z','#dbe9ff')}</g>`,{x:p.X+20,X:p.x-40,y:p.y,Y:p.y-60,t:10,by:'bob'});for(let i=0;i<14;i++){const x=spot(),y=innerHeight*rr(.1,.8);mover(`<g class="twk">${star(0,0,rr(9,17),pick(['#fff','#fff3a8','#ffd6ef']))}</g>`,{x,y,Y:y-40,t:rr(1.6,2.6),wait:rr(0,5)})}},
+ ()=>{const car=(x,c)=>re(x,-36,62,32,c,6)+re(x+9,-29,17,13,'#fff',3)+re(x+35,-29,17,13,'#fff',3)+ci(x+15,-2,9,'#3f4048')+ci(x+47,-2,9,'#3f4048')+li(`M${x-8}-10H${x}`,'#555',5);mover(car(-150,'#ffd35c')+car(-80,'#6fc7f2')+re(-10,-54,34,50,'#ea4a4a',5)+re(-3,-46,20,17,'#d6f2ff',3)+re(20,-32,50,28,'#ea4a4a',9)+re(48,-54,13,24,'#3f4658',3)+pa('M68-14L86-2H66Z','#ffd35c')+[4,30,54].map(x=>ci(x,-2,10,'#3f4048')).join('')+[[54,-68,9],[42,-82,12],[24,-96,15]].map(([x,y,r])=>ci(x,y,r,'#fff','opacity=".85"')).join(''),{x:-100,X:innerWidth+170,y:innerHeight*(wide()?.83:.9),t:10,by:'jig',z:wide()?1:.75})},
+ ()=>{fall(30,()=>`<rect x="-4.5" y="-10" width="9" height="20" rx="3" fill="${pick(PARTY)}"/>`);rise(4,i=>balloon(0,0,PARTY[i],.85))});
 // ---- silly surprises: about one time in four, something goofy happens in the scenery instead ----
 // noses, costumes and swimmers are drawn around 0,0 like the other movers
 const RUNNER=()=>`<g class="legs">${li('M-10 40L-20 66','#6f4f3d',9)}</g><g class="legs two">${li('M10 40L20 66','#6f4f3d',9)}</g>`+pa('M-34 36Q-52-40-14-92Q-4-104 6-92Q46-40 34 36Q0 58-34 36Z','#e0a80c')+pa('M-30 34Q-46-38-11-88Q-4-98 3-88Q40-38 30 34Q0 52-30 34Z','#ffdc3c')+pa('M-12-86L-8-112H4L4-86Z','#8a6a2a')+li('M-22-52Q-32-10-24 28M22-52Q32-10 24 28','#e8b81e',4)+`<g transform="translate(0 -10) scale(.42)">${face('ash')}</g>`;
@@ -482,12 +662,12 @@ const SURPRISE={
  catfish:()=>{const p=lane(.32,.48);mover(`<g class="tail">${pa('M34 0Q60-34 84-30Q70 0 84 30Q60 34 34 0Z','#e8731a')}</g>`+el(18,2,50,30,'#ff9a3c')+li('M24-18Q32 2 24 22M42-14Q48 2 42 16','#e8731a',5)+`<g transform="translate(-30 6) scale(.62)">${face('a')}</g>`+li('M-62 12L-92 6M-62 18L-92 22M-4 12L18 6M-4 18L18 22','#fff',2.5),{x:p.X+40,X:p.x-60,y:p.y,Y:p.y-24,t:9.5,by:'bob'});play('boing',.4)},
  duck:()=>{const wide=innerWidth>innerHeight,y=innerHeight*(wide?.6:.915);mover(pa('M-52 4Q-58 44-6 44Q56 44 62-6Q40 8 14 4Z','#ffd93b')+ci(-32,-16,26,'#ffd93b')+pa('M-54-18Q-78-16-74-6Q-62 2-50-6Z','#ff8f3c')+ci(-38,-22,4.5,'#222')+`<g transform="translate(18 -26) scale(.46)">${face('choc')}${WEAR.shades}</g>`+pa('M-4 16Q20 6 40 12Q30 32 8 30Z','#f0bd1c'),{x:-90,X:innerWidth+90,y,t:11,by:'rock'});play('boing',.4)},
  hero:()=>{const p=lane(.2,.4);mover(`<g class="cape">${pa('M16-10Q60-30 104-14Q88 4 106 24Q60 26 16 16Z','#ea4040')}</g>`+el(24,6,42,20,'#a9b1c0')+li('M-8 14L-58 20','#a9b1c0',15)+ci(-60,20,10,'#fff')+li('M60 12L88 14','#a9b1c0',14)+`<g transform="translate(-20 -4) scale(.5)">${face('ash')}${WEAR.hero}</g>`,{x:p.X+40,X:p.x-60,y:p.y,Y:p.y-70,t:5,by:'bob'});play('boing',.4)}};
-const SILLY=[[],['duck'],['sneeze'],['cow'],['catfish'],[],[],[],['hero'],['hero']];let sillyIn=2,lastSilly='';
-const surprise=()=>{const own=SILLY[(S.lv/10|0)%SILLY.length],all=[...own,...own,'banana','peek'].filter(x=>x!==lastSilly);SURPRISE[lastSilly=pick(all)]()};
+const SILLY=[[],['duck'],['sneeze'],['cow'],['catfish'],[],[],[],['hero'],['hero'],[],[],['duck'],[],['duck'],['hero'],[],['hero'],[],[]];let sillyIn=2,lastSilly='';
+const surprise=()=>{const own=SILLY[showOf(S.lv)],all=[...own,...own,'banana','peek'].filter(x=>x!==lastSilly);SURPRISE[lastSilly=pick(all)]()};
 // where things show: beside the board when the tablet is on its side, above and below it when upright
 const spot=()=>{const W=innerWidth,H=innerHeight,s=Math.max(60,(W-Math.min(W-216,H-24))/2);return W>H?(Math.random()<.5?rr(10,s-12):rr(W-s+12,W-10)):rr(12,W-12)},lane=(a,b)=>{const W=innerWidth,H=innerHeight;return{x:-70,X:W+70,y:H*(W>H?rr(a,b):rr(.1,.13))}};
 const calmDown=matchMedia('(prefers-reduced-motion:reduce)');let nextLife=0;
-const happen=()=>{if(--sillyIn<0){sillyIn=2+Math.random()*3|0;surprise()}else LIFE[(S.lv/10|0)%LIFE.length]()},lifeIn=s=>{clearTimeout(nextLife);nextLife=setTimeout(()=>{if(!document.hidden&&!calmDown.matches&&$('win').hidden)happen();lifeIn(rr(10,15))},s*1000)};
+const happen=()=>{if(--sillyIn<0){sillyIn=2+Math.random()*3|0;surprise()}else LIFE[showOf(S.lv)]()},lifeIn=s=>{clearTimeout(nextLife);nextLife=setTimeout(()=>{if(!document.hidden&&!calmDown.matches&&$('win').hidden)happen();lifeIn(rr(10,15))},s*1000)};
 let scene='';const paint=()=>{const T=placeOf(S.lv),W=innerWidth,H=innerHeight,key=T.name+W+'x'+H;if(key===scene)return;scene=key;$('life').innerHTML='';lifeIn(3);const wide=W>H,side=wide?(W-Math.min(W-216,H-24))/2:W*.2,z=Math.max(.55,Math.min(1.25,side/185)),far=[];
  if(T.stars)for(let i=0;i<70;i++)far.push(ci(rnd(i)*W,rnd(i+500)*H*.62,1.4+i%3,'#fff',`opacity="${.45+(i%4)*.15}"`));if(T.bubbles)for(let i=0;i<34;i++)far.push(ci(rnd(i)*W,rnd(i+500)*H*.9,4+i%5*2.5,'#fff','opacity=".22"'));
  const at=(x,y,g,m,fl)=>`<g transform="translate(${x} ${y}) scale(${z*m})"><g class="${fl?'fl':''}">${g}</g></g>`,L=side/2,R=W-side/2;
@@ -536,7 +716,7 @@ pink:`<path d="M-3-14Q-22-24-20-38Q-6-36-1-16ZM3-14Q22-24 20-38Q6-36 1-16ZM-4-14
 const food=nm=>S.lv%2&&VEG[nm]||FRUIT[nm];
 const drawBlock=(b,i)=>{const[nm,a,d]=COL[b.k],C=b.cells.map(([r,c])=>[c*100+50,r*100+50]),has=(r,c)=>b.cells.some(q=>q[0]===r&&q[1]===c);let p='',sq='';b.cells.forEach(([r,c],j)=>{const[x,y]=C[j];p+=`M${x} ${y}h.01`;if(has(r,c+1))p+=`M${x} ${y}h100`;if(has(r+1,c))p+=`M${x} ${y}v100`;if(has(r,c+1)&&has(r+1,c)&&has(r+1,c+1))sq=`<rect x="${x}" y="${y}" width="100" height="100" fill="${a}"/>`});
  const ln=(w,col,x)=>`<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
- return `<g class="b" id="b${i}" role="button" tabindex="0" aria-label="${nm} block">${ln(86,'#5b3a7a','opacity=".22" transform="translate(4 11)"')}<g class="lift"><g class="shell">${ln(86,d,'transform="translate(0 5)"')}${ln(84,a,'transform="translate(0 -2)"')}${sq}<g opacity=".5">${ln(66,COL[b.k][3],'transform="translate(0 -2)"')}${sq.replace(/fill="[^"]*"/,`fill="${COL[b.k][3]}"`)}</g></g>${C.map(([x,y])=>`<g transform="translate(${x} ${y-1}) scale(.98)"><g class="fruit">${food(nm)}</g></g>`).join('')}</g></g>`};
+ return `<g class="b" id="b${i}" role="button" tabindex="0" aria-label="${wrapped(i)?'present':nm+' block'}">${ln(86,'#5b3a7a','opacity=".22" transform="translate(4 11)"')}<g class="lift"><g class="shell">${ln(86,d,'transform="translate(0 5)"')}${ln(84,a,'transform="translate(0 -2)"')}${sq}<g opacity=".5">${ln(66,COL[b.k][3],'transform="translate(0 -2)"')}${sq.replace(/fill="[^"]*"/,`fill="${COL[b.k][3]}"`)}</g></g>${C.map(([x,y])=>`<g transform="translate(${x} ${y-1}) scale(.98)"><g class="fruit">${food(nm)}</g></g>`).join('')}${wrapped(i)?`<g class="paper">${ln(86,'#b9b4cc','transform="translate(0 5)"')}${ln(84,'#ffffff','transform="translate(0 -2)"')}${sq.replace(/fill="[^"]*"/,'fill="#ffffff"')}${ln(13,'#5d6488','transform="translate(0 -2)"')}${C.map(([x,y])=>[[-28,-26,'#ff8fb6'],[26,-28,'#7fc4ff'],[-26,24,'#ffd35c'],[28,24,'#8fdc7a']].map(([a,b,c])=>ci(x+a,y+b-2,6,c)).join('')).join('')}${ci(C[0][0],C[0][1]-2,25,'#5d6488')}<text x="${C[0][0]}" y="${C[0][1]+12}" text-anchor="middle" font-size="40" fill="#fff">?</text></g>`:''}</g></g>`};
 // rocks: craggy boulders lit from the top left; neighbours are wedged together into one pile
 const ROCK=[{o:'8 62 14 30 34 8 64 4 88 22 97 56 88 86 60 97 26 95',t:'14 30 34 8 64 4 58 28 32 40',r:'64 4 88 22 97 56 74 60 58 28',f:'32 40 58 28 74 60 62 82 30 76',c:'M40 46l12 12-4 14M52 58l12 2'},
  {o:'4 54 18 20 46 5 78 12 95 38 96 70 76 95 36 97 10 84',t:'18 20 46 5 78 12 64 32 36 36',r:'78 12 95 38 96 70 76 72 64 32',f:'36 36 64 32 76 72 48 84 24 66',c:'M58 40l-8 16 8 12M50 56l-14 2'},
@@ -544,14 +724,22 @@ const ROCK=[{o:'8 62 14 30 34 8 64 4 88 22 97 56 88 86 60 97 26 95',t:'14 30 34 
 const rock=(x,y,k,z=1)=>{const q=ROCK[k%3],g=(v,c)=>`<polygon points="${v}" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;return `<g transform="translate(${x+50-50*z} ${y+48-50*z}) scale(${z})"><polygon points="${q.o}" transform="translate(3 7)" fill="#3b2a4d" stroke="#3b2a4d" stroke-width="8" stroke-linejoin="round" opacity=".28"/><polygon points="${q.o}" fill="#5d5853" stroke="#5d5853" stroke-width="6" stroke-linejoin="round"/>${g(q.r,'#7b756e')}${g(q.f,'#96908a')}${g(q.t,'#bdb8b0')}<path d="${q.c}" fill="none" stroke="#5d5853" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g fill="#6f6a64"><circle cx="38" cy="66" r="2.6"/><circle cx="66" cy="70" r="2.2"/><circle cx="84" cy="44" r="2.4"/></g><g fill="#dcd8d1"><circle cx="38" cy="22" r="2.8"/><circle cx="54" cy="17" r="2"/></g></g>`};
 const stones=W=>{const at=new Set(W);let a='',b='';for(const p of W){const x=p%N*100,y=(p/N|0)*100;if(p%N<N-1&&at.has(p+1))a+=rock(x+50,y+8,p+1,.62);if(at.has(p+N))a+=rock(x,y+50,p+2,.7);b+=rock(x,y,p*7+(p/N|0))}return a+b};
 const place=i=>{const e=$('b'+i);if(e){const v=view[i],b=L.bl[i],cx=b.w*50,cy=b.h*50;e.setAttribute('transform',`translate(${(v.x+(v.nx||0)+cx).toFixed(2)} ${(v.y+(v.ny||0)+cy).toFixed(2)}) scale(${(1+(v.sx||0)).toFixed(4)} ${(1+(v.sy||0)).toFixed(4)}) translate(${-cx} ${-cy})`)}};
+// sleepy cats: a nightcap, closed eyes and one Z for every meal still to go
+const CAP='<g class="zzz"><path d="M-58-58Q-46-112 4-114Q60-112 84-62Q58-84 40-70Q46-60 54-54Q0-74-58-58Z" fill="#7f9bf0" stroke="#7f9bf0" stroke-width="4" stroke-linejoin="round"/><path d="M-30-88l7 7M4-100l7 7M34-90l6 6" stroke="#fff3a8" stroke-width="7" stroke-linecap="round"/><path d="M-60-54Q0-76 58-52" stroke="#fff" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="86" cy="-54" r="13" fill="#fff"/></g>';
+const doze=quiet=>{for(const k in L.naps){const n=zs(L,S.pos,k),c=$('cat-'+k),was=c.classList.contains('asleep');c.classList.toggle('asleep',n>0);$('zs-'+k).innerHTML=Array.from({length:n},(_,i)=>`<text x="${26+i%3*17}" y="${-46-i%3*13-(i/3|0)*22}" font-size="${25+i%3*4}" fill="#5b6fd8" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke" style="animation-delay:${-i*.5}s">Z</text>`).join('');
+ if(was&&!n&&!quiet){joy(k);play('boing',.45);setTimeout(()=>{if(!eating[k])c.classList.remove('joy')},1100)}}};
+const poke=k=>{const c=$('cat-'+k);if(c.classList.contains('asleep')){c.classList.remove('poked');void c.getBoundingClientRect();c.classList.add('poked')}};
+// mystery presents: a wrapped block shows its shape but not its color until it is touched
+let opened=new Set();const wrapped=j=>L.wrap.includes(j)&&!opened.has(j);
+const unwrap=j=>{if(!wrapped(j))return;opened.add(j);const e=$('b'+j),w=e&&e.querySelector('.paper');if(!w)return;w.classList.add('unwrap');e.setAttribute('aria-label',COL[L.bl[j].k][0]+' block');play('boing',.4);const b=L.bl[j],p=S.pos[j];sparks(p%N*100+b.w*50,(p/N|0)*100+b.h*50,L.bl[j].k);setTimeout(()=>w.remove(),400)};
 const joy=(k)=>{const e=$('cat-'+k);e.classList.add('joy');e.firstElementChild.classList.remove('hop');void e.getBoundingClientRect();e.firstElementChild.classList.add('hop')};
-const load=(i,pos)=>{clearTimeout(timer);if(i!==hintFor){slides=0;hintFor=i;$('hint').classList.remove('rest')}$('try').hidden=true;S.lv=i;L=parse(i);paint();S.pos=pos&&pos.length===L.pos.length&&pos.every((p,j)=>p<0||((p/N|0)+L.bl[j].h<=N&&p%N+L.bl[j].w<=N&&fits(L.bl[j],p,grid(L,pos,j))))?pos:L.pos.slice();won=false;nudge();fullAt=0;eating={};shows++;drags.clear();$('win').hidden=true;bd.setAttribute('viewBox',`-36 -36 ${SIDE+72} ${SIDE+72}`);$('pick').textContent=i+1;bd.classList.remove('dance');
+const load=(i,pos)=>{clearTimeout(timer);if(i!==hintFor){played=0;hintFor=i}$('try').hidden=true;S.lv=i;L=parse(i);paint();S.pos=pos&&pos.length===L.pos.length&&pos.every((p,j)=>p<0||((p/N|0)+L.bl[j].h<=N&&p%N+L.bl[j].w<=N&&fits(L.bl[j],p,grid(L,pos,j))))?pos:L.pos.slice();won=false;opened=new Set(L.wrap.filter(j=>S.pos[j]!==L.pos[j]));nudge();fullAt=0;eating={};shows++;drags.clear();$('win').hidden=true;bd.setAttribute('viewBox',`-36 -36 ${SIDE+72} ${SIDE+72}`);$('pick').textContent=i+1;bd.classList.remove('dance');
  let s=`<rect x="-34" y="-22" width="${SIDE+68}" height="${SIDE+66}" rx="62" fill="#4a2f6b" opacity=".2"/><rect x="-34" y="-34" width="${SIDE+68}" height="${SIDE+68}" rx="62" fill="#8a63c9"/><rect x="-34" y="-34" width="${SIDE+68}" height="${SIDE+56}" rx="62" fill="#a47fe0"/><rect x="-4" y="-4" width="${SIDE+8}" height="${SIDE+8}" rx="32" fill="#fff3e2"/>`;
  for(let p=0;p<N*N;p++)s+=`<rect x="${p%N*100+5}" y="${(p/N|0)*100+5}" width="90" height="90" rx="22" fill="#f7e3cb"/>`;
  s+=stones(L.walls);
- let cs='';for(const k in L.cats){const p=L.cats[k];cs+=`<g class="roam" id="roam-${k}"><g class="cat" id="cat-${k}" transform="translate(${p%N*100+50} ${(p/N|0)*100+68})"><g><g transform="scale(.64)">${face(k)}</g></g></g></g>`}
+ let cs='';for(const k in L.cats){const p=L.cats[k];cs+=`<g class="roam" id="roam-${k}"><g class="cat" id="cat-${k}" transform="translate(${p%N*100+50} ${(p/N|0)*100+68})"><g><g transform="scale(.64)">${face(k)}${L.naps[k]?CAP:''}</g>${L.naps[k]?`<g class="zzz" id="zs-${k}"></g>`:''}</g></g></g>`}
  bd.innerHTML=s+L.bl.map((b,j)=>S.pos[j]>=0?drawBlock(b,j):'').join('')+`<g id="cats">${cs}</g><g id="goal" pointer-events="none"></g><g id="fx"></g>`;goal=null;
- view=S.pos.map(p=>({x:p%N*100,y:(p/N|0)*100,q:[]}));view.forEach((_,j)=>place(j));
+ view=S.pos.map(p=>({x:p%N*100,y:(p/N|0)*100,q:[]}));view.forEach((_,j)=>place(j));doze(true);
  for(const k in L.cats)if(!L.bl.some((b,j)=>b.k===k&&S.pos[j]>=0))$('cat-'+k).classList.add('joy');
  save();if(S.pos.every(p=>p<0))finish()};
 const cheer=()=>{for(const e of document.querySelectorAll('.pal')){const b=e.querySelector('.body');e.classList.add('joy');b.classList.remove('hop');void b.getBoundingClientRect();b.classList.add('hop');clearTimeout(e.t);e.t=setTimeout(()=>{if(!won)e.classList.remove('joy')},1100)}};
@@ -565,7 +753,7 @@ const dancer=k=>{const[,a,d,l]=COL[k],arm=s=>`<g transform="translate(${s*42} 44
  const front=`${body(0)}${arm(-1)}${arm(1)}<g class="noggin">${face(k)}</g>`,back=`${body(1)}${arm(-1)}${arm(1)}<g class="noggin"><path d="M-64-34Q-70-92-52-90Q-34-84-18-62ZM64-34Q70-92 52-90Q34-84 18-62Z" fill="${a}" stroke="${a}" stroke-width="8" stroke-linejoin="round"/><ellipse cy="-20" rx="74" ry="56" fill="${a}"/><path d="M-16-70Q-12-46-14-36M0-73V-34M16-70Q12-46 14-36" stroke="${d}" stroke-width="8" stroke-linecap="round" fill="none"/></g>`;
  return`<svg viewBox="-120 -106 240 226"><g class="whole"><g class="front">${front}</g><g class="back">${back}</g></g></svg>`};
 const danceNow=ks=>{lastDance=pick(DANCES.filter(x=>x!==lastDance));$('crew').className='joy '+lastDance;$('crew').innerHTML=ks.map(dancer).join('')};
-let fresh=false;const finish=(wait=0)=>{won=true;nudge();fresh=!S.done.includes(S.lv);if(fresh)S.done.push(S.lv);save();const lv=S.lv,on=()=>S.lv===lv&&won;timer=setTimeout(()=>{if(!on())return;bd.classList.add('dance');cheer();$('cheer').textContent=SAY[lv%SAY.length];$('which').textContent=lv===LEVELS.length-1?`Congratulations! You solved all ${LEVELS.length}!`:LEVELS[lv+1][0].length>LEVELS[lv][0].length?'Congratulations! Next: bigger boards and a new kitty!':placeOf(lv+1)!==placeOf(lv)?`Congratulations! Next stop: ${placeOf(lv+1).name}!`:`Congratulations! Puzzle ${lv+1} complete`;danceNow(Object.keys(L.cats).slice(0,3));$('next').classList.add('wait');$('win').hidden=false;play('tune',1);fireworks((lv+1)%10?12:22);timer=setTimeout(()=>{if(on())$('next').classList.remove('wait')},1700)},650+wait)};
+let fresh=false;const finish=(wait=0)=>{won=true;nudge();fresh=!S.done.includes(S.lv);if(fresh)S.done.push(S.lv);save();const lv=S.lv,on=()=>S.lv===lv&&won;timer=setTimeout(()=>{if(!on())return;bd.classList.add('dance');cheer();$('cheer').textContent=SAY[lv%SAY.length];$('which').textContent=lv===LEVELS.length-1?`Congratulations! You solved all ${LEVELS.length}!`:lv===199?'Next: sleepy kitties! Feed the others to wake them up.':lv===249?'Next: mystery presents! Touch one to unwrap it.':LEVELS[lv+1][0].length>LEVELS[lv][0].length?'Congratulations! Next: bigger boards and a new kitty!':placeOf(lv+1)!==placeOf(lv)?`Congratulations! Next stop: ${placeOf(lv+1).name}!`:`Congratulations! Puzzle ${lv+1} complete`;danceNow(Object.keys(L.cats).slice(0,3));$('next').classList.add('wait');$('win').hidden=false;play('tune',1);fireworks((lv+1)%10?12:22);timer=setTimeout(()=>{if(on())$('next').classList.remove('wait')},1700)},650+wait)};
 // the cat walks over its food, one square at a time, and gobbles every fruit; then it goes home and meows
 const BITE=290;let fullAt=0,eating={};const crumbs=(x,y,k)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=[0,1,2,3,4,5].map(i=>{const a=i*1.05+.4;return`<circle class="spark" cx="${x}" cy="${y+8}" r="${i%2?6:9}" fill="${COL[k][i%2?3:1]}" style="--x:${Math.cos(a)*62}px;--y:${Math.sin(a)*62}px;transform-box:fill-box;transform-origin:center"/>`}).join('');$('fx').append(g);setTimeout(()=>g.remove(),750)};
 // every few meals a tiny burp slips out: the cat is startled, so are the two watching, and then everybody giggles
@@ -574,7 +762,7 @@ let burpIn=2;const BURP=1250,burp=k=>{const cat=$('cat-'+k),z=L.cats[k],x=z%N*10
  setTimeout(()=>{if(L===mine&&!won)pals.forEach(e=>{e.classList.remove('joy');e.classList.add('oops')})},120);
  setTimeout(()=>{pals.forEach(e=>e.classList.remove('oops'));if(L!==mine)return;cat.classList.remove('oops');if(!cat.matches('.open,.munch')){cat.classList.add('joy','giggle')}play('giggle',.55);cheer();setTimeout(()=>{cat.classList.remove('giggle');if(!was)cat.classList.remove('joy')},900)},620)};
 const match=i=>{const b=L.bl[i],{k}=b,z=L.cats[k],mine=L,el=$('b'+i),cat=$('cat-'+k),roam=$('roam-'+k),X=z%N,Y=z/N|0,bx=Math.round(view[i].x/100),by=Math.round(view[i].y/100);
- S.pos[i]=-1;checkGoal();for(const[id,d]of drags)if(d.i===i)drags.delete(id);el.classList.remove('on','tip');el.classList.add('gone');save();
+ S.pos[i]=-1;doze();checkGoal();for(const[id,d]of drags)if(d.i===i)drags.delete(id);el.classList.remove('on','tip');el.classList.add('gone');save();
  // nearest fruit first, starting with the one the cat is sitting on
  const left=b.cells.map(([r,c],j)=>({x:bx+c-X,y:by+r-Y,e:el.querySelectorAll('.fruit')[j]})),meal=[];let at={x:0,y:0};while(left.length){left.sort((q,w)=>Math.hypot(q.x-at.x,q.y-at.y)-Math.hypot(w.x-at.x,w.y-at.y));meal.push(at=left.shift())}
  const now=performance.now(),start=Math.max(0,(eating[k]||0)-now),end=start+meal.length*BITE,later=(t,f)=>setTimeout(()=>{if(L===mine)f()},t);eating[k]=now+end+180;fullAt=Math.max(fullAt,now+end);
@@ -596,7 +784,7 @@ const aim=(d)=>{const{i}=d,p=S.pos[i],b=L.bl[i];if(p<0||view[i].hit)return;const
  view[i].lx=ok&&h?Math.max(-50,Math.min(50,dx*100)):0;view[i].ly=ok&&!h?Math.max(-50,Math.min(50,dy*100)):0;
  // pushing against something solid: the block squashes a little and bumps once
  const ux=d.x/100-n%N,uy=d.y/100-(n/N|0),H=Math.abs(ux)>Math.abs(uy),u=H?ux:uy,sg=Math.sign(u)*(H?1:N),nxt=n+sg,open=H?n%N+Math.sign(u)>=0&&n%N+Math.sign(u)+b.w<=N&&fits(b,nxt,o):nxt>=0&&(n/N|0)+Math.sign(u)+b.h<=N&&fits(b,nxt,o),push=!open&&Math.abs(u)>.28?Math.sign(u)*Math.min(7,3+Math.abs(u)*4):0,v=view[i];
- v.bx=H?push:0;v.by=H?0:push;const w=push?(H?'h':'v')+Math.sign(u):'';if(w&&w!==v.bump)thump();v.bump=w;run()};
+ v.bx=H?push:0;v.by=H?0:push;const w=push?(H?'h':'v')+Math.sign(u):'';if(w&&w!==v.bump){thump();if(L.naps[b.k])poke(b.k)}v.bump=w;run()};
 const tick=()=>{raf=0;let busy=false;view.forEach((v,i)=>{if(S.pos[i]<0)return;const X=v.x,Y=v.y;let left=Math.max(30,v.q.length*26),moving=false;while(left>0){const t=v.q.length?v.q[0]:S.pos[i],last=!v.q.length,x=t%N*100+(last?v.lx||0:0),y=(t/N|0)*100+(last?v.ly||0:0),d=Math.hypot(x-v.x,y-v.y);if(d<=left){v.x=x;v.y=y;left-=d;if(last)break;v.q.shift();click();if(!v.q.length&&v.hit){v.hit=false;v.sx=v.sy=v.nx=v.ny=0;place(i);match(i);return}}else{v.x+=(x-v.x)*left/d;v.y+=(y-v.y)*left/d;left=0;moving=true}}
   const ax=Math.min(.05,Math.abs(v.x-X)/500),ay=Math.min(.05,Math.abs(v.y-Y)/500),bx=v.bx||0,by=v.by||0,T={sx:ax-ay*.7-Math.abs(bx)*.007+Math.abs(by)*.004,sy:ay-ax*.7-Math.abs(by)*.007+Math.abs(bx)*.004,nx:bx,ny:by};for(const k in T){const g=T[k]-(v[k]||0);v[k]=(v[k]||0)+g*.35;if(Math.abs(g)>(k[0]==='s'?.0006:.06))moving=true;else v[k]=T[k]}
   if(moving)busy=true;place(i)});if(busy)run()};
@@ -608,11 +796,11 @@ let goal=null;const ungoal=()=>{goal=null;const g=$('goal');if(g)g.innerHTML=''}
 // the outline goes away once the block gets there, or if that spot can no longer be reached
 const checkGoal=()=>{if(goal&&(S.pos[goal.i]<0||S.pos[goal.i]===goal.to||flood(L,goal.i,S.pos[goal.i],grid(L,S.pos,goal.i)).from[goal.to]<0))ungoal()};
 const untip=()=>document.querySelectorAll('.tip').forEach(e=>e.classList.remove('tip'));
-bd.addEventListener('pointerdown',e=>{wake();if(won)return;e.preventDefault();const[x,y]=pt(e);let best=-1,bdist=95;S.pos.forEach((p,i)=>{if(p<0||view[i].hit||[...drags.values()].some(d=>d.i===i))return;for(const[r,c]of L.bl[i].cells){const q=Math.max(Math.abs((p%N+c)*100+50-x),Math.abs(((p/N|0)+r)*100+50-y));if(q<bdist){bdist=q;best=i}}});const cell=(y/100|0)*N+(x/100|0);if(x>=0&&y>=0&&x<SIDE&&y<SIDE&&bdist>52&&L.walls.includes(cell)){clunk();return}if(best<0)return;untip();pop();const v=view[best];drags.set(e.pointerId,{i:best,from:S.pos[best],ox:x-v.x,oy:y-v.y});const el=$('b'+best);el.classList.add('on');bd.insertBefore(el,$('cats'));try{bd.setPointerCapture(e.pointerId)}catch(_){}});
+bd.addEventListener('pointerdown',e=>{wake();if(won)return;e.preventDefault();const[x,y]=pt(e);let best=-1,bdist=95;S.pos.forEach((p,i)=>{if(p<0||view[i].hit||[...drags.values()].some(d=>d.i===i))return;for(const[r,c]of L.bl[i].cells){const q=Math.max(Math.abs((p%N+c)*100+50-x),Math.abs(((p/N|0)+r)*100+50-y));if(q<bdist){bdist=q;best=i}}});const cell=(y/100|0)*N+(x/100|0);if(x>=0&&y>=0&&x<SIDE&&y<SIDE&&bdist>52&&L.walls.includes(cell)){clunk();return}if(best<0)return;untip();if(wrapped(best))unwrap(best);else pop();const v=view[best];drags.set(e.pointerId,{i:best,from:S.pos[best],ox:x-v.x,oy:y-v.y});const el=$('b'+best);el.classList.add('on');bd.insertBefore(el,$('cats'));try{bd.setPointerCapture(e.pointerId)}catch(_){}});
 bd.addEventListener('pointermove',e=>{const d=drags.get(e.pointerId);if(!d)return;const[x,y]=pt(e);d.x=x-d.ox;d.y=y-d.oy;aim(d)});
-const drop=e=>{const d=drags.get(e.pointerId);if(!d){document.querySelectorAll('.b.on').forEach(x=>{if(![...drags.values()].some(q=>'b'+q.i===x.id))x.classList.remove('on')});return}drags.delete(e.pointerId);checkGoal();if(S.pos[d.i]!==d.from){play('drop');buzz(16);slides++;nudge()}Object.assign(view[d.i],{lx:0,ly:0,bx:0,by:0,bump:''});{const e=$('b'+d.i);if(e)e.classList.remove('on')};run()};
+const drop=e=>{const d=drags.get(e.pointerId);if(!d){document.querySelectorAll('.b.on').forEach(x=>{if(![...drags.values()].some(q=>'b'+q.i===x.id))x.classList.remove('on')});return}drags.delete(e.pointerId);checkGoal();if(S.pos[d.i]!==d.from){play('drop');buzz(16)}Object.assign(view[d.i],{lx:0,ly:0,bx:0,by:0,bump:''});{const e=$('b'+d.i);if(e)e.classList.remove('on')};run()};
 bd.addEventListener('pointerup',drop);bd.addEventListener('pointercancel',drop);
-bd.addEventListener('keydown',e=>{const m={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[e.key],g=e.target.closest('.b');if(!m||!g||won)return;e.preventDefault();const i=+g.id.slice(1);if(S.pos[i]<0||view[i].hit)return;const f=flood(L,i,S.pos[i],grid(L,S.pos,i),1).q;if(f.includes(S.pos[i]+m))walk(i,[S.pos[i]+m])});
+bd.addEventListener('keydown',e=>{const m={ArrowUp:-N,ArrowDown:N,ArrowLeft:-1,ArrowRight:1}[e.key],g=e.target.closest('.b');if(!m||!g||won)return;e.preventDefault();const i=+g.id.slice(1);if(S.pos[i]<0||view[i].hit)return;unwrap(i);const f=flood(L,i,S.pos[i],grid(L,S.pos,i),1).q;if(f.includes(S.pos[i]+m))walk(i,[S.pos[i]+m])});
 for(const t of['gesturestart','dblclick','contextmenu'])document.addEventListener(t,e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{if(!e.target.closest('.card'))e.preventDefault()},{passive:false});
 // puzzles open in order: every solved one, plus the first one not solved yet
@@ -626,18 +814,19 @@ $('pick').onclick=openList;$('close').onclick=()=>$('menu').hidden=true;$('menu'
 $('list').onclick=e=>{const b=e.target.closest('button');if(b&&canPlay(+b.dataset.i)){wake();$('menu').hidden=true;load(+b.dataset.i)}};
 $('again').onclick=()=>load(S.lv);// after a new win go to the next unsolved puzzle; after a replay just go to the following one if it is open
 $('next').onclick=()=>{play('press');buzz(18);const n=S.lv+1;load(!fresh&&canPlay(n)?n:upNext()%LEVELS.length)};
-// a hint is ready after 15 moves, counted from the start of the puzzle or the last hint; starting the same puzzle over
-// keeps the count. Then the bulb simply turns on, with no bounce or glow, and stays on until it is pressed.
-// After a hint the button is gray and fills back up on the way to the next one.
-const READY=15;let slides=0,hintFor=-1,tryOff=0;
-const ready=()=>slides>=READY,nudge=()=>{const h=$('hint'),on=!won&&ready();h.classList.toggle('lit',on);if(on)h.classList.remove('rest');h.style.setProperty('--left',1-Math.min(1,slides/READY))};
+// a hint is ready after 30 seconds of play, counted from the start of the puzzle or the last hint; starting the same
+// puzzle over keeps the count. The clock stops while a menu is open or the game is out of sight. The only sign is the
+// bulb going from slightly faded to normal, so it does not invite pressing.
+const READY=30;let played=0,hintFor=-1,tryOff=0,beat=performance.now();
+const ready=()=>played>=READY,nudge=()=>$('hint').classList.toggle('lit',!won&&ready());
+setInterval(()=>{const t=performance.now(),d=Math.min(1,(t-beat)/1000);beat=t;if(won||document.hidden||!$('pause').hidden||!$('menu').hidden||ready())return;played+=d;if(ready())nudge()},250);
 // too early: the bulb thinks "Keep trying!" in a little cloud, without saying how many moves are left
 const keepTrying=()=>{const b=$('try'),q=$('hint').getBoundingClientRect(),up=innerHeight>=innerWidth,w=Math.min(250,innerWidth*.6,innerHeight*.62),h=w*.44,cx=q.left+q.width/2,puffs=[[52,58,36],[92,38,34],[138,34,33],[182,42,32],[206,64,30],[160,76,30],[112,80,30],[74,76,28]],dots=up?[[0,20,10],[0,37,6]]:[[17,0,10],[34,-3,6]],cloud=(g,f)=>puffs.map(([x,y,r])=>ci(x,y,r+g,f)).join('');
  b.style.left=(up?Math.max(8,Math.min(innerWidth-w-8,cx-w/2)):q.left-w-26)+'px';b.style.top=(up?q.top-h-34:Math.max(16,q.top+q.height/2-h*.5))+'px';
  const X=up?(cx-parseFloat(b.style.left))*250/w:236,Y=up?106:(q.top+q.height/2-parseFloat(b.style.top))*250/w;b.innerHTML=`<svg width="${w}" height="${h}" viewBox="0 0 250 110">${dots.map(([x,y,r])=>ci(X+x,Y+y,r+4,'#8a63c9')).join('')}${cloud(5,'#8a63c9')}${dots.map(([x,y,r])=>ci(X+x,Y+y,r,'#fff')).join('')}${cloud(0,'#fff')}<rect x="60" y="36" width="140" height="48" fill="#fff"/><text x="127" y="67" text-anchor="middle" font-size="30" fill="#e4558c">Keep trying!</text></svg>`;
  b.hidden=true;void b.offsetWidth;b.hidden=false;clearTimeout(tryOff);tryOff=setTimeout(()=>b.hidden=true,2600)};
 // hint: the block wiggles and an outline shows where it goes; she makes the move herself
-$('hint').onclick=()=>{wake();if(won||drags.size||view.some(v=>v.hit||v.q.length))return;if(!ready()){pop();keepTrying();return}$('try').hidden=true;untip();const h=advise(L,S.pos);if(!h){const e=$('again');if(e.animate)e.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400,iterations:2});return}slides=0;$('hint').classList.add('rest');nudge();$('b'+h.i).classList.add('tip');showGoal(h.i,h.to)};
+$('hint').onclick=()=>{wake();if(won||drags.size||view.some(v=>v.hit||v.q.length))return;if(!ready()){pop();keepTrying();return}$('try').hidden=true;untip();const h=advise(L,S.pos);if(!h){const e=$('again');if(e.animate)e.animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:400,iterations:2});return}played=0;nudge();unwrap(h.i);$('b'+h.i).classList.add('tip');showGoal(h.i,h.to)};
 // volume: tapping the speaker opens the slider; it tucks itself away after a few seconds or a tap anywhere else.
 // Sliding all the way down switches the sound off.
 const mute=()=>{const v=S.mute?0:S.vol,b=$('bar');$('vol').style.setProperty('--v',v);$('vol').classList.toggle('quiet',!v);b.setAttribute('aria-valuenow',Math.round(v*100));document.querySelector('.wav').style.display=S.mute?'none':'';document.querySelector('.off').style.display=S.mute?'':'none';if(master)master.gain.value=loud()};
@@ -653,7 +842,7 @@ const start=d=>{let s=d&&d.pos?d:null;if(!s)try{s=JSON.parse(localStorage.getIte
  if(s&&(s.v===4||s.v===5))s={...s,v:6,pos:null};
  if(s&&s.v!==6)S.mute=!!s.mute;else if(s&&LEVELS[s.lv])S={v:6,lv:s.lv,pos:s.pos,done:Array.isArray(s.done)?s.done:[],mute:!!s.mute,vol:s.vol>=0&&s.vol<=1?+s.vol:1};mute();if(!canPlay(S.lv)){S.lv=upNext()%LEVELS.length;S.pos=null}load(S.lv,S.pos)};
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);if(hot&&hot.ready)hot.ready(start);else start(hot?hot.data:undefined);
-window.catGame={burp,surprise:n=>SURPRISE[n](),danceNow,DANCES,burpNext:n=>burpIn=n,tried:n=>{slides=n;nudge()},happen,eatMs:()=>Math.max(0,fullAt-performance.now()),LEVELS,PLACES,load,canPlay,MEOW,BANK,soundsReady,walk,route,audio:()=>({ac,master}),size:()=>N,parse,advise,inCat,flood,grid,meowTo,fwBus,whistleTo,boomTo,state:()=>S};
+window.catGame={zs,burp,surprise:n=>SURPRISE[n](),danceNow,DANCES,burpNext:n=>burpIn=n,tried:n=>{played=n;nudge()},happen,eatMs:()=>Math.max(0,fullAt-performance.now()),LEVELS,PLACES,load,canPlay,MEOW,BANK,soundsReady,walk,route,audio:()=>({ac,master}),size:()=>N,parse,advise,inCat,flood,grid,meowTo,fwBus,whistleTo,boomTo,state:()=>S};
 if(location.protocol.startsWith('http')&&'serviceWorker'in navigator&&window.top===window)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script></body></html>

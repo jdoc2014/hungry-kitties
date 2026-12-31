@@ -5,7 +5,7 @@ A touch puzzle game for kids. Slide each block into the cat of the same color. N
 On an iPad, open the game's web page in Safari, tap Share, then Add to Home Screen. Open it once online and it then plays without internet.
 
 - `index.html` is the whole game. `sw.js` keeps it available offline.
-- 200 puzzles. 1 to 100 are on a 6 by 6 board and climb from 3 slides to 12; 101 to 200 are 7 by 7, climb from 10 to 16 and add a turquoise kitty. Keep existing puzzles in place when adding more, because saved progress refers to them by number.
+- 300 puzzles. 1 to 100 are on a 6 by 6 board and climb from 3 slides to 12; 101 to 200 are 7 by 7, climb from 10 to 16 and add a turquoise kitty; 201 to 300 climb from 15 to 20 in ten new places (`PLACES3`). Keep existing puzzles in place when adding more, because saved progress refers to them by number.
 - Each square of a block carries one fruit or vegetable in the block's color (`FRUIT` on odd puzzles, `VEG` on even ones); the cat eats them one by one.
 - Silly bits: burps (`burp`), surprise visitors (`SURPRISE`) and win dances (`DANCES`).
 - The scenery and the side cats' outfits change every ten puzzles (`PLACES` and `WEAR` in `index.html`).
